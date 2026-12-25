@@ -2144,6 +2144,11 @@
    ],
    "links": [
     {
+     "n": "KB 씽크 — 순매수·순매도 뜻",
+     "u": "https://kbthink.com/stock/trading.html",
+     "ok": true
+    },
+    {
      "n": "나무위키에서 ‘순매수’ 찾기",
      "u": "https://namu.wiki/Search?q=%EC%88%9C%EB%A7%A4%EC%88%98",
      "ok": false
@@ -2248,7 +2253,7 @@
    "lv": 1,
    "s": "전체 발행 주식 가운데 외국인이 가지고 있는 주식의 비율이다.",
    "b": [
-    "날마다 공개된다. 보유율이 오르면 외국인 몫이 늘어난 것이고 내리면 줄어든 것이다. 하루 순매수 수치보다 긴 흐름을 보기에 좋다.",
+    "날마다 공개된다. 보유율이 오르면 외국인 몫이 늘어난 것이고 내리면 줄어든 것이다. 하루 순매수 수치보다 긴 흐름을 보기에 좋다. 시장 전체를 말할 때는 주식 수가 아니라 시가총액에서 외국인 몫이 차지하는 비중을 쓰기도 한다.",
     "업종과 회사에 따라 평소 수준이 크게 다르다. 통신처럼 법으로 외국인 한도가 정해진 곳도 있어, 한도에 가까우면 더 사기 어렵다.",
     "보유율 변화에 발행 주식 수를 곱하면 외국인이 늘리거나 줄인 주식 수를 어림할 수 있다. 주식 수가 바뀐 때(증자·소각)에는 비율만 보고 판단하면 틀릴 수 있다."
    ],
@@ -2260,6 +2265,16 @@
     "net-buying"
    ],
    "links": [
+    {
+     "n": "키움증권 도움말 — 외국인 보유비중 계산",
+     "u": "https://download.kiwoom.com/hero4_help_new/0240.htm",
+     "ok": true
+    },
+    {
+     "n": "e-나라지표 — 외국인 증권투자",
+     "u": "https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1086",
+     "ok": true
+    },
     {
      "n": "나무위키에서 ‘외국인 지분율’ 찾기",
      "u": "https://namu.wiki/Search?q=%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%A7%80%EB%B6%84%EC%9C%A8",
@@ -3748,6 +3763,11 @@
    ],
    "links": [
     {
+     "n": "파이낸셜뉴스 — 분할매수와 물타기(2026-10-19)",
+     "u": "https://www.fnnews.com/news/202610190601370853",
+     "ok": true
+    },
+    {
      "n": "나무위키에서 ‘물타기’ 찾기",
      "u": "https://namu.wiki/Search?q=%EB%AC%BC%ED%83%80%EA%B8%B0",
      "ok": false
@@ -3904,6 +3924,11 @@
     "stop-loss"
    ],
    "links": [
+    {
+     "n": "파이낸셜뉴스 — 원금 회복에 필요한 수익률(2026-06-13)",
+     "u": "https://www.fnnews.com/news/202606111100468681",
+     "ok": true
+    },
     {
      "n": "나무위키에서 ‘손익분기 수익률’ 찾기",
      "u": "https://namu.wiki/Search?q=%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%20%EC%88%98%EC%9D%B5%EB%A5%A0",
@@ -5021,6 +5046,11 @@
     "fx-rate"
    ],
    "links": [
+    {
+     "n": "뉴스토마토 — 수주잔고의 뜻과 조선사 현황",
+     "u": "https://newstomato.com/ReadNews.aspx?no=1261610",
+     "ok": true
+    },
     {
      "n": "나무위키에서 ‘수주잔고’ 찾기",
      "u": "https://namu.wiki/Search?q=%EC%88%98%EC%A3%BC%EC%9E%94%EA%B3%A0",
