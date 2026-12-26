@@ -188,6 +188,7 @@
     const e = [];
     if (!qt) return [{ k: 'noquote', t: '이 종목의 시세가 없어 주문할 수 없어요.' }];
     if (qt.halted) e.push({ k: 'halt', t: '최근 거래일에 거래가 없었던 종목이에요. 거래정지일 수 있어 주문을 받지 않아요.' });
+    if (o.side === 'B' && qt.p < 1000) e.push({ k: 'penny', t: '1,000원보다 싼 종목은 살 수 없어요(모의투자 규정). 가진 주식을 파는 것은 돼요.' });
     if (!Number.isInteger(o.q) || o.q < 1) e.push({ k: 'qty', t: '수량은 1주 이상 정수로 넣어 주세요.' });
     if (o.type !== 'mkt') {
       const L = limits(qt.next);

@@ -6,12 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>매매 데일리 보드</title>
 <meta name="claude:search" content="매일 갱신되는 개인 주식 분석 보드. 홈 왼쪽에 내 종목 목록이 고정되고 지수 그래프, 시황 요약, 이번 주 이슈, 다가오는 일정, 전일 미국장 섹터 등락과 원인, 뉴스에서 섹터와 종목으로 이어지는 흐름을 보고, 종목 메뉴에서 전 종목 시세와 차트 패턴, 관심종목 폴더와 딥서치를, 유튜브 메뉴에서 채널을 등록해 경제 라이브 다시보기의 요약, 타임라인, 과거·현재·미래와 긍정·부정 요인, 복습노트를 본다. 모든 정보에 출처 링크가 있고 아이보리 바탕에 청록 강조색을 쓰는 차분한 작업대 스타일.">
+<script src="pages_mode.js"></script>
+<script src="tpl.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 내 종목 작업대: 내 종목이 늘 곁에 있고, 그래프와 숫자 → 짧은 글 → 긴 글 순서로 읽는 개인 작업 화면
    색: 아이보리 #f4f0e4, 면 #fffdf7, 잉크 #20231f, 청록 #1b5e57(고른 것·단추), 상승 #c8142f, 하락 #1a55c4
    글자: IBM Plex Sans KR, 13·15·17·20·28. 배치: 왼쪽 종목 목록 고정 + 오른쪽 내용, 휴대폰은 메뉴가 아래 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f0e4,#141614);--card:light-dark(#fffdf7,#1e211f);--ink:light-dark(#20231f,#eceee9);--mut:light-dark(#5f6058,#a5aaa1);--line:light-dark(#e2dccb,#353a36);--soft:light-dark(#f0ebdd,#282c29);--nav:light-dark(#1b5e57,#7fcabf);--up:light-dark(#c8142f,#ff7a89);--dn:light-dark(#1a55c4,#80adff);--ma5:light-dark(#a86400,#ffb43d);--ma20:light-dark(#b07a00,#e0b44a);--ma60:light-dark(#7a5ea8,#b9a1e6);--ma120:light-dark(#7d8279,#b0b5ac);--pat:light-dark(#20231f,#eceee9)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e4,#141614);--card:light-dark(#fffdf7,#1e211f);--ink:light-dark(#20231f,#eceee9);--mut:light-dark(#5f6058,#a5aaa1);--line:light-dark(#e2dccb,#353a36);--soft:light-dark(#f0ebdd,#282c29);--nav:light-dark(#1b5e57,#7fcabf);--up:light-dark(#c8142f,#ff7a89);--dn:light-dark(#1a55c4,#80adff);--ma5:light-dark(#35901f,#58bf40);--ma20:light-dark(#dd3b3b,#ee4747);--ma60:light-dark(#d06f00,#f48416);--ma120:light-dark(#8a4fc0,#b07ae0);--pat:light-dark(#20231f,#eceee9)}
 :root[data-theme=light],:root[data-theme=white]{color-scheme:light}:root[data-theme=dim],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -244,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:calc(13px*
 .xseg button[aria-pressed=true]{background:color-mix(in srgb,var(--nav) 8%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nav) 55%,transparent);font-weight:600}.xb,.xsel{border:1px solid var(--line);border-radius:calc(8px*var(--ik,1))}.xb[aria-expanded=true]{border-color:color-mix(in srgb,var(--nav) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--nav) 55%,transparent)}
 .badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:calc(9px*var(--ik,1));background:var(--nav);color:#fff;font-size:calc(13px*var(--fs2,1));line-height:18px;text-align:center}
 .xind{border:1px solid var(--line);border-radius:calc(10px*var(--ik,1));padding:12px 14px;margin-bottom:10px}.xindp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:calc(8px*var(--gk,1)) calc(20px*var(--gk,1))}.xindp h4{margin:0 0 6px;font-size:calc(15px*var(--fk,1))}
-.xchks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:2px calc(10px*var(--gk,1))}.xchk{display:flex;align-items:center;gap:6px;font-size:calc(15px*var(--fk,1));min-height:32px;cursor:pointer}.xchk input{width:17px;height:17px;accent-color:var(--nav)}
+.xchks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:2px calc(10px*var(--gk,1))}.xchk{display:flex;align-items:center;gap:6px;font-size:calc(15px*var(--fk,1));min-height:32px;cursor:pointer}.xchk input{flex:none;width:17px;height:17px;accent-color:var(--nav)}
 .xindf{grid-column:1/-1;display:flex;gap:calc(12px*var(--gk,1));align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
 .xinfo{font-size:calc(13px*var(--fs2,1));display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.xinfo b{font-weight:600}.xlegs{font-size:calc(13px*var(--fs2,1));color:var(--mut);margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .xchart{position:relative;width:100%;min-height:300px}.xpl>div{position:absolute;left:6px;z-index:3;font-size:calc(13px*var(--fs2,1));color:var(--mut);pointer-events:none;background:color-mix(in srgb,var(--card) 75%,transparent);padding:0 4px;border-radius:4px}
@@ -262,20 +264,26 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:calc(13px*
 .fl{font-size:calc(13px*var(--fs2,1))}.fl td,.fl th{padding:6px 5px}
 @media(max-width:760px){.xgrid,.xindp{grid-template-columns:minmax(0,1fr)}.xsum{grid-template-columns:minmax(0,1fr)}}
 /* 유튜브 라이브 분석 */
-.ytl{list-style:none;margin:0 0 8px;padding:0}.ytl>li{padding:calc(16px*var(--rk,1)) 0;border-top:1px solid var(--line)}.ytl>li:first-child{border-top:0;padding-top:0}
+.ytl{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:calc(12px*var(--gk,1))}.ytl>li{padding:calc(14px*var(--rk,1)) 16px;border:1px solid var(--line);border-radius:calc(14px*var(--ik,1));min-width:0}.ytl>li.op{grid-column:1/-1}.ytu{display:table;margin-top:4px;color:var(--nav);font-size:calc(15px*var(--fk,1));overflow-wrap:anywhere}
+.ygo{display:flex;flex-wrap:wrap;gap:calc(10px*var(--gk,1));align-items:center;padding:calc(18px*var(--rk,1)) 18px;border:2px dashed color-mix(in srgb,var(--nav) 45%,var(--line));border-radius:calc(14px*var(--ik,1));background:color-mix(in srgb,var(--nav) 4%,transparent)}.ygo input{flex:1 1 260px;min-width:0;font:inherit;font-size:calc(16px*var(--fk,1));min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--brad,8px);background:var(--card);color:var(--ink)}.ygo p{flex:1 0 100%;margin:0}
+.ydrag .ygo{border-style:solid;border-color:var(--nav);background:color-mix(in srgb,var(--nav) 14%,transparent)}
+.yjh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:calc(20px*var(--rk,1))}.yjh h3{margin:0}.yjl{list-style:none;margin:10px 0 0;padding:0}.yjl>li{display:flex;gap:calc(14px*var(--gk,1));align-items:center;padding:calc(12px*var(--rk,1)) 0;border-top:1px solid var(--line)}.yjl .bd{flex:1;min-width:0}.yjl .t{font-weight:600;font-size:calc(15px*var(--fk,1));line-height:calc(1.45*var(--lk,1));color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.yjl a.t:hover{text-decoration:underline}.yjl .note{margin:4px 0 0}
+.ypr{display:flex;align-items:center;gap:12px;margin-top:6px}.ypr>b{min-width:3.2em;text-align:right;font-size:calc(17px*var(--fk,1))}.ypb{flex:1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--nav) 14%,var(--card));overflow:hidden}.ypb i{display:block;height:100%;width:0;border-radius:99px;background:var(--nav);transition:width .9s linear}
+.ypb.go i{background-image:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--card) 45%,transparent) 50%,transparent 70%);background-size:200% 100%;animation:yrun 1.6s linear infinite}@keyframes yrun{from{background-position:150% 0}to{background-position:-50% 0}}@media(prefers-reduced-motion:reduce){.ypb.go i{animation:none}.ypb i{transition:none}}
+.yst{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 0;padding:0;list-style:none;font-size:calc(13px*var(--fs2,1));color:var(--mut)}.yst .ok{color:var(--ink)}.yst .on{color:var(--nav);font-weight:700}
+.yth{flex:none;display:grid;place-items:center;width:136px;aspect-ratio:16/9;padding:0;border:0;border-radius:calc(8px*var(--ik,1));overflow:hidden;background:var(--soft);color:var(--mut);font-size:18px;text-decoration:none;cursor:pointer}.yth img{display:block;width:100%;height:100%;object-fit:cover}.yhd{display:flex;flex-wrap:wrap;gap:calc(18px*var(--gk,1));align-items:flex-start}.yhd .yth{width:200px}.yhd>div{flex:1 1 300px;min-width:0}@media(max-width:600px){.yjl>li{flex-wrap:wrap;align-items:flex-start}.yjl .bd{flex:1 1 180px}.yjl>li>.btn{margin-left:auto}.yth{width:100px}.yhd .yth{width:100%;max-width:240px}}
 .ytr{display:flex;flex-wrap:wrap;gap:calc(10px*var(--gk,1)) calc(20px*var(--gk,1));justify-content:space-between;align-items:flex-start}.ytr>div:first-child{flex:1 1 320px}.ytr p{margin:6px 0 0}.ytn{font-weight:700;font-size:calc(17px*var(--fk,1));text-decoration:none}.ytn:hover{text-decoration:underline}.ytm{font-size:calc(15px*var(--fk,1));line-height:calc(1.6*var(--lk,1))}
 .ytsw{display:inline-flex!important;align-items:center;gap:calc(8px*var(--gk,1))!important;min-height:44px;font-size:calc(15px*var(--fk,1));color:var(--ink)!important;cursor:pointer}form.f .ytsw input,.ytsw input,.ytd input{width:18px;height:18px;min-height:0!important;accent-color:var(--nav);margin:0}
 .ytd{border:0;padding:0;margin:0;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px calc(14px*var(--gk,1));font-size:calc(15px*var(--fk,1))}.ytd legend{font-size:calc(13px*var(--fs2,1));color:var(--mut);padding:0;margin-bottom:2px}form.f .ytd label{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:calc(15px*var(--fk,1));color:var(--ink);cursor:pointer}
 .ytf{margin-top:14px}.ytadd{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.ytadd>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--nav)}.ytadd>summary::before{content:"＋";margin-right:8px}.ytadd[open]>summary::before{content:"－"}
 .yti{list-style:none;margin:0!important;padding:0!important;font-size:calc(15px*var(--fk,1))!important;color:var(--ink)!important}.yti li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:calc(10px*var(--gk,1));padding:calc(10px*var(--rk,1)) 0;border-top:1px solid var(--line);line-height:calc(1.65*var(--lk,1))}.yti li:first-child{border-top:0}.dsc .yti li{grid-template-columns:minmax(0,1fr);gap:2px}
 .ytt{color:var(--nav);font-weight:600;text-decoration:none}.ytt:hover{text-decoration:underline}.ytw{display:block}.ytq{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:14px 0}.two2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.two2{grid-template-columns:minmax(0,1fr)}}
-#ytSet>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px calc(14px*var(--gk,1));min-height:36px}#ytSet>summary h2{margin:0}#ytSet .sub{margin-top:10px}
 form.ytf[data-w=new] .lv,form.ytf[data-w=ask] .lv{display:none!important}
 .yqs{display:flex;flex-wrap:wrap;gap:calc(8px*var(--gk,1));margin:14px 0}.yqs button{font:inherit;text-align:left;flex:1 1 130px;min-height:calc(64px*var(--bk,1));padding:10px 16px;border:1px solid var(--line);border-radius:calc(14px*var(--ik,1));background:var(--card);color:var(--ink);cursor:pointer}.yqs b{display:block;font-size:calc(20px*var(--fk,1));line-height:calc(1.3*var(--lk,1))}.yqs span{font-size:calc(15px*var(--fk,1));color:var(--mut)}
 .yqs button[aria-pressed=true]{border-color:color-mix(in srgb,var(--nav) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--nav) 55%,transparent);background:color-mix(in srgb,var(--nav) 6%,var(--card))}
 .yqt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.yqt button{font:inherit;font-size:calc(13px*var(--fs2,1));min-height:calc(34px*var(--bk,1));padding:3px 12px;border:1px solid var(--line);border-radius:var(--brad,8px);background:none;color:var(--mut);cursor:pointer}.yqt button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:color-mix(in srgb,var(--nav) 55%,transparent)}
 .yqg{border-top:1px solid var(--line);padding:calc(6px*var(--rk,1)) 0}.yqg>summary{cursor:pointer;font-weight:700;font-size:calc(15px*var(--fk,1));min-height:44px;display:flex;align-items:center;gap:calc(10px*var(--gk,1))}
-.yqi{list-style:none;margin:0;padding:0}.yqi>li{display:flex;flex-wrap:wrap;gap:calc(8px*var(--gk,1)) calc(18px*var(--gk,1));align-items:center;justify-content:space-between;padding:14px 12px;border-radius:calc(12px*var(--ik,1))}.yqi>li+li{border-top:1px solid var(--line)}.yqi>li.on{background:color-mix(in srgb,var(--nav) 6%,transparent)}.yqi>li>div:first-child{flex:1 1 300px;min-width:0}
+.yqi{list-style:none;margin:0;padding:0}.yqi>li{display:flex;flex-wrap:wrap;gap:calc(8px*var(--gk,1)) calc(18px*var(--gk,1));align-items:center;justify-content:space-between;padding:14px 12px;border-radius:calc(12px*var(--ik,1))}.yqi>li+li{border-top:1px solid var(--line)}.yqi>li.on{background:color-mix(in srgb,var(--nav) 6%,transparent)}.yqi>li>.bd{flex:1 1 300px;min-width:0}
 .yqi .t{font:inherit;font-size:calc(15px*var(--fk,1));line-height:calc(1.5*var(--lk,1));font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:none}.yqi .t:hover{text-decoration:underline}.yqi p{margin:4px 0 0;font-size:calc(15px*var(--fk,1));line-height:calc(1.6*var(--lk,1))}.ytgs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}.ytgs .tag{margin:0;font-size:calc(13px*var(--fs2,1));padding:3px 9px}
 .kind{font-size:calc(13px*var(--fs2,1));font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;white-space:nowrap}.kind.lv{color:var(--up);border-color:color-mix(in srgb,var(--up) 45%,transparent)}
 .ynav{position:sticky;top:var(--yt-top,60px);z-index:4;display:flex;flex-wrap:nowrap!important;gap:6px;overflow-x:auto;padding:calc(10px*var(--rk,1)) 0;margin-bottom:10px;background:var(--bg);scrollbar-width:thin}.ynav button{flex:none}
@@ -419,6 +427,9 @@ a.src{color:var(--mut);font-weight:400;text-decoration:underline;text-decoration
 .rt{padding:16px 16px 10px;display:grid;gap:8px}.rt h2{margin:0}.rt .hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rt .hh .note b{font-weight:600}
 .rt .seg{gap:4px}.rt .seg button{padding:0 10px;flex:0 1 auto}
 .rt select,.rt input{font:inherit;width:100%;min-height:44px;border:1px solid var(--line);border-radius:calc(8px*var(--ik,1));background:var(--card);color:var(--ink);padding:0 12px}
+.ma{padding:0 16px 10px;display:grid;gap:2px}.ma[hidden]{display:none}.ma-h{font-size:calc(13px*var(--fs2,1));font-weight:600;color:var(--mut);margin-top:6px}.ma-d{display:grid;gap:2px;max-height:34vh;overflow-y:auto;scrollbar-width:thin}
+.ma-r{display:block;width:100%;min-height:44px;padding:4px 0;border:0;background:none;font:inherit;font-size:calc(13px*var(--fs2,1));line-height:calc(1.45*var(--lk,1));color:inherit;text-align:left;text-decoration:none}a.ma-r:hover,button.ma-r:hover{background:color-mix(in srgb,var(--nav) 6%,transparent)}button.ma-r{cursor:pointer}.ma-r b{font-weight:600}.ma-r time{color:var(--mut)}.ma-r>span:last-child{display:block}
+.ma-m{min-height:44px;border:0;background:none;font:inherit;font-size:calc(13px*var(--fs2,1));font-weight:600;color:var(--nav);cursor:pointer;text-align:left;padding:0}
 .rail .rows{flex:1;overflow-y:auto;scrollbar-width:thin}.rows{border-top:1px solid var(--line)}
 .rw{display:grid;grid-template-columns:minmax(0,1fr) 52px 92px;gap:10px;align-items:center;width:100%;min-height:54px;padding:6px 16px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .rw:hover{background:color-mix(in srgb,var(--nav) 6%,transparent)}.rw[aria-current=true]{background:var(--sel)}.rw b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rw .e{text-align:right;line-height:1.4}.rw small{font-size:calc(13px*var(--fs2,1));color:var(--mut)}.rw .nospk{grid-column:1/3}
@@ -482,7 +493,7 @@ a.src{color:var(--mut);font-weight:400;text-decoration:underline;text-decoration
  .nowb{gap:20px}.nbp{height:96px}#strip{margin-top:12px}#strip .tile{padding:9px 0;border-bottom:1px solid var(--line)}#strip .tile:last-child{border:0}
  .rw{grid-template-columns:minmax(0,1fr) 60px 96px;min-height:60px}
  [data-sec=stocks] thead,[data-sec=stocks] .stkr>td:nth-child(3),[data-sec=stocks] .stkr>td:nth-child(n+5){display:none}[data-sec=stocks] .stkr>td:first-child{width:44px;padding-left:4px}[data-sec=stocks] .stkr>td:nth-child(4){padding-right:16px}[data-sec=stocks] .stkr td .note{display:block}#stkWide{display:none}
- .xkv{margin:0;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}.ph p{display:none}.yqt,#ytSec{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.yqt button,#ytSec button{flex:none}.jump,#wTabs{padding-inline:4px}
+ .xkv{margin:0;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}.ph p{display:none}.yqt,#ytSec,#ytAlgo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.yqt button,#ytSec button{flex:none}.jump,#wTabs{padding-inline:4px}
  .xhd .xb{flex:1 1 40%}.dhd .dact{flex:1 0 100%}.dhd .dact .btn{flex:1}
  #dPicks{flex-wrap:nowrap;overflow-x:auto}#dPicks button{flex:none}
 }
@@ -517,7 +528,7 @@ a.src{color:var(--mut);font-weight:400;text-decoration:underline;text-decoration
     <div class="rt"><div class="hh"><h2>내 종목</h2><span class="note num" id="mnN"></span></div>
       <select id="mnF" aria-label="폴더로 거르기"></select>
       <div class="seg" id="mnO" role="group" aria-label="정렬"><button type="button" data-o="움직임">움직임</button><button type="button" data-o="상승률">상승률</button><button type="button" data-o="시총">시총</button></div></div>
-    <div class="rows" id="mnL"></div><a class="rall" href="#fav" data-v="fav">내 종목 모두 보기</a>
+    <div class="ma" id="mnA" hidden></div><div class="rows" id="mnL"></div><a class="rall" href="#fav" data-v="fav">내 종목 모두 보기</a>
   </div></aside>
   <div class="two">
     <div class="card" data-sec="flows"><h2>누가 사고팔았나</h2><p class="sub" id="flowSub">코스피 · 억원</p><div id="flows"></div><div class="srcs" id="flowSrc"></div></div>
@@ -636,13 +647,17 @@ a.src{color:var(--mut);font-weight:400;text-decoration:underline;text-decoration
 <!-- 유튜브 -->
 <section class="view" id="v-youtube">
   <div data-sec="youtube">
-  <div class="seg" id="ytSec" style="margin-bottom:16px" aria-label="유튜브 섹션"><button data-s="live">영상 분석</button><button data-s="learn">주식 배우기</button><button data-s="today">오늘자 업데이트</button><button data-s="breaking">긴급 속보</button><button data-s="channels">추천 채널</button></div>
+  <div class="seg" id="ytSec" style="margin-bottom:16px" aria-label="유튜브 섹션"><button data-s="live">영상 분석</button><button data-s="algo">알고리즘</button></div>
+  <div class="seg" id="ytAlgo" style="margin-bottom:16px" aria-label="알고리즘 하위 메뉴" hidden><button data-s="learn">주식 배우기</button><button data-s="today">오늘자 업데이트</button><button data-s="breaking">긴급 속보</button><button data-s="channels">추천 채널</button></div>
   <div id="ytLive">
-    <div class="card" id="ytQ"></div>
-    <details class="card" id="ytSet"><summary><h2>채널과 분석 규칙</h2><span class="note" id="ytSetN"></span></summary><p class="sub">채널마다 어떤 영상을 언제 분석할지 정해요. 가상화폐 영상은 언제나 빼고 주식만 분석해요.</p>
-    <div id="ytChs"></div><p class="note" id="ytTask" hidden></p>
+    <div class="card" id="ytJob"><h2>영상 바로 분석하기</h2><p class="sub">유튜브 영상 링크를 붙여넣거나 이 화면으로 끌어다 놓으면 작업 대기열에 올라가요. 주식 영상만 분석해요.</p>
+      <form class="ygo" id="ytGo"><input type="text" id="ytUrl" inputmode="url" autocomplete="off" aria-label="유튜브 영상 링크" placeholder="여기에 유튜브 영상 링크 붙여넣기 (여러 개도 돼요)"><button class="btn pri" type="submit">대기열에 넣기</button><p class="note">링크나 영상 썸네일을 여기로 끌어다 놓아도 돼요.</p></form>
+      <p class="dstat" id="ytGoMsg" role="status"></p><div id="ytJobs"></div></div>
+    <div class="card" id="ytSet"><h2>등록한 채널</h2><p class="sub" id="ytSetN"></p>
     <details id="ytAddBox" class="ytadd"><summary>채널 추가</summary><form class="f ytf" id="ytAdd"></form></details>
-    <p class="dstat" id="ytMsg" role="status"></p></details>
+    <p class="dstat" id="ytMsg" role="status"></p>
+    <div id="ytChs"></div><p class="note" id="ytTask" hidden></p></div>
+    <div class="card" id="ytQ"></div>
     <div id="yt"></div></div>
   <div id="ytRec" class="card" hidden></div>
   </div>
@@ -685,6 +700,7 @@ a.src{color:var(--mut);font-weight:400;text-decoration:underline;text-decoration
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 <script src="pages_store.js"></script>
 <script src="sim.js"></script>
+<script src="mypage.js"></script>
 <script>
 {
 const EDITOR_URL='https://claude.ai/artifact/PE4NdCx3h8USzuJ88ug42T';
@@ -763,7 +779,7 @@ const mine=(name,code)=>S.watch.some(w=>(code&&w.id===code)||w.name===name);
 const udc=v=>`var(--${v>0?'up':v<0?'dn':'mut'})`;
 function line(c,k,col='var(--ink)'){const v=c.map(b=>b.c),hi=Math.max(...v),lo=Math.min(...v),g=(hi-lo)*.08||1,y=x=>(1-(x-lo+g)/(hi-lo+2*g))*100,x=i=>i/(v.length-1)*100;
   const p=v.map((a,i)=>x(i).toFixed(2)+','+y(a).toFixed(2)).join(' ');
-  return {y,lo:lo-g,hi:hi+g,svg:`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${k?`<polygon points="0,100 ${p} 100,100" fill="${col}" opacity=".09"/>`:''}<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${k?2:1.5}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`,end:y(v.at(-1))}}
+  return {y,lo:lo-g,hi:hi+g,svg:`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-lh="${lo},${hi}">${k?`<polygon points="0,100 ${p} 100,100" fill="${col}" opacity=".09"/>`:''}<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${k?2:1.5}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`,end:y(v.at(-1))}}
 const wkd=(d,y)=>{const m=String(d||'').match(/^(\d+)\/(\d+)$/);if(!m)return esc(d||'');const n=new Date(),q=y||(+m[1]>n.getMonth()+1?n.getFullYear()-1:n.getFullYear());return `${+m[1]}/${+m[2]}(${'일월화수목금토'[new Date(q,m[1]-1,m[2]).getDay()]})`};
 const chgT=(x,dp)=>`<span class="${cls(x?.chg)}">${x?.chg>0?'▲':x?.chg<0?'▼':''} ${nf(Math.abs(x?.chg),dp)} <b>${sg(x?.pct)}${nf(x?.pct,2)}%</b></span>`;
 /* 오르고 내린 종목 수: 전 종목 시세에서 센다(장중은 현재가, 마감 뒤는 KRX 종가) */
@@ -883,10 +899,10 @@ function drawOsc(){const {W,H,all,off,d,pl,pr}=geo(os);if(!W||!H||!d.length){os.
     g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
     hh.forEach((v,i)=>{g+=`<rect x="${x(i)-bw*.3}" y="${Math.min(y(0),y(v))}" width="${bw*.6}" height="${Math.abs(y(v)-y(0))}" fill="var(--${v>=0?'up':'dn'})" opacity=".35"/>`});
     const pl2=a=>a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
-    g+=`<polyline points="${pl2(ms)}" fill="none" stroke="var(--nav)" stroke-width="1.5"/><polyline points="${pl2(ss)}" fill="none" stroke="var(--ma5)" stroke-width="1.3"/><text x="${pl+4}" y="${pt+12}">MACD(12,26,9)</text>`}
+    g+=`<polyline points="${pl2(ms)}" fill="none" stroke="var(--nav)" stroke-width="1.5"/><polyline points="${pl2(ss)}" fill="none" stroke="var(--ma60)" stroke-width="1.3"/><text x="${pl+4}" y="${pt+12}">MACD(12,26,9)</text>`}
   os.innerHTML=g}
 const roC=new ResizeObserver(()=>drawChart());roC.observe(cs);
-cs.addEventListener('pointermove',e=>{const g=cs._g;if(!g)return;const r=cs.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-g.pl)/g.bw);if(i<0||i>=g.d.length||i===S.hover)return;
+cs.addEventListener('pointermove',e=>{const g=cs._g;if(!g)return;const r=cs.getBoundingClientRect(),i=Math.floor(((e.clientX-r.left)*cs.clientWidth/r.width-g.pl)/g.bw);if(i<0||i>=g.d.length||i===S.hover)return;
   S.hover=i;const b=g.d[i],k=g.dp;$('#cRead').textContent=`${b.d}  시 ${nf(b.o,k)}  고 ${nf(b.h,k)}  저 ${nf(b.l,k)}  종 ${nf(b.c,k)}  거래량 ${nf(b.v)}`;drawChart()});
 cs.addEventListener('pointerleave',()=>{S.hover=null;drawChart()});
 
@@ -925,7 +941,7 @@ function renderWatchView(){chartDefaults();
   const r=S.reports?.[S.cur];$('#rAsof').textContent=nameOf(S.cur)+(r?.asof?', '+r.asof+' 기준':'');
   const show=Array.isArray(opt('watchReport').show)&&opt('watchReport').show.length?opt('watchReport').show:['공시','수급','관련 뉴스'],kr=/^\d[0-9A-Z]{5}$/.test(S.cur);
   const recent=new Set((ch?.c||[]).slice(-2).map(b=>b.d)),isNew=d=>recent.has(+String(d.t).slice(5,7)+'/'+ +String(d.t).slice(8,10));
-  const ds=r?.disclosures?.length?r.disclosures:(S.deep?.[S.cur]?.auto?.disclosures||[]).slice(0,3).map(x=>({t:String(x.d).slice(0,10),title:x.title,src:x.src||{name:'네이버 증권 공시',url:x.url}}));
+  const ds=r?.disclosures?.length?r.disclosures:(S.deep?.[S.cur]?.auto?.disclosures||[]).slice(0,3).map(x=>({t:String(x.d).slice(0,10),title:x.title,summary:dcGist(x.title).g,src:x.src||{name:'네이버 증권 공시',url:x.url}}));
   const dl=ds.map(d=>`<li><time class="num">${esc(String(d.t).slice(5,10).replace('-','/'))}</time><div class="t">${isNew(d)?'<span class="tag">새 공시</span> ':''}${okUrl(d.url||d.src?.url)?`<a href="${esc(d.url||d.src.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`:esc(d.title)}</div><div class="m">${d.summary&&!/자동 수집$/.test(d.summary)?`<span>${esc(d.summary)}</span>`:''}${src(d.src)}</div></li>`).join('');
   /* 아침에 고른 뉴스가 없으면 딥서치가 모은 종목 뉴스로 채운다: 제목에 회사 이름이 있는 기사 먼저 */
   const nmc=String(nameOf(S.cur)||'').replace(/\s/g,''),hasN=x=>nmc&&String(x.title).replace(/\s/g,'').includes(nmc),an=(S.deep?.[S.cur]?.auto?.news||[]).filter(x=>okUrl(x.url));
@@ -956,7 +972,7 @@ function stockDefaults(){const o=opt('stocks'),k=JSON.stringify(o);if(S.stkOptKe
   const n=+o.rows;if(n>=10&&n<=500)S.stkN=S.stkBase=n;$('[data-sec=stocks]').classList.toggle('nostar',o.star===false)}
 function renderStocks(){stockDefaults();const all=S.stocks?.items||[];if(!all.length){$('#stk').innerHTML='<tr><td colspan="7" class="empty">종목 목록을 불러오는 중입니다</td></tr>';return}
   const q=(S.stkQ||'').trim().toLowerCase();const star=S.stkM==='*',fo=star&&fdOf(S.stkF);$('#stkFoldBox').hidden=!star;
-  if(star){if(!fo)S.stkF='';$('#stkFold').innerHTML=`<option value="">전체 관심종목 (${S.watch.length})</option>`+FD.list.map(f=>`<option value="${esc(f.id)}"${f.id===S.stkF?' selected':''}>${esc(f.name)} (${fdItems(f).length})</option>`).join('')}
+  if(star){if(!fo)S.stkF='';$('#stkFold').innerHTML=`<option value="">전체 관심종목 (${all.filter(s=>isWatched(s.c)).length})</option>`+FD.list.map(f=>`<option value="${esc(f.id)}"${f.id===S.stkF?' selected':''}>${esc(f.name)} (${fdItems(f).length})</option>`).join('')}
   let l=all.filter(s=>(star?isWatched(s.c)&&(!fo||fo.items?.includes(s.c)):!S.stkM||s.m===S.stkM)&&(!q||s.n.toLowerCase().includes(q)||s.c.toLowerCase().includes(q)));
   const k=S.stkSort||'cap';const rr=new Map(l.map(s=>[s,KQ(s).r]));l=[...l].sort((a,b)=>k==='up'?(rr.get(b)??-99)-(rr.get(a)??-99):k==='dn'?(rr.get(a)??99)-(rr.get(b)??99):k==='amt'?(b.a||0)-(a.a||0):(b.cap||0)-(a.cap||0));
   $('#stkSub').textContent=`${nf(l.length)}종목. 별표를 누르면 관심종목에 들어가요`;
@@ -974,7 +990,7 @@ function renderResearch(){const cur=S.dcur||S.watch[0]?.id,r=S.research?.[cur],n
   if(ro.collapsed===true&&!S.rsOpen){$('#research').innerHTML=`<button class="btn" type="button" id="rsOpen">리서치 펼치기</button>`;$('#rsOpen').onclick=()=>{S.rsOpen=true;renderResearch()}}}
 function renderWatchTable(){
   $('#watchBody').innerHTML=S.watch.map(w=>{const ch=S.charts[w.id],x=ch?last(w.id):null,st=stockOf(w.id),price=KQ(st)?.p??w.price??x?.v,pct=KQ(st)?.r??w.pct??x?.pct,dp=st?0:(ch?.dp??0),id=esc(w.id);
-    let hit='';if(price!=null){if(w.target&&price>=w.target)hit='<span class="hit" style="background:var(--up)">목표 도달</span>';else if(w.stop&&price<=w.stop)hit='<span class="hit" style="background:var(--dn)">손절선</span>'}
+    const hit=hitTag(reach(w,price));
     return `<tr><td><button class="star" data-star="${id}" data-n="${esc(w.name)}" aria-pressed="true" aria-label="${esc(w.name)} 관심종목 해제">★</button></td><td><button class="btn" data-pick="${id}" style="min-height:34px;padding:2px 10px"><b>${esc(w.name)}</b></button> <span class="note">${id}</span>${hit}</td><td class="r num">${nf(price,dp)}</td><td class="r num ${cls(pct)}">${pct==null?'–':sg(pct)+nf(pct,2)+'%'}</td>
       <td class="r"><input class="num" data-w="${id}" data-f="target" inputmode="decimal" value="${esc(w.target??'')}" aria-label="${esc(w.name)} 목표가"></td>
       <td class="r"><input class="num" data-w="${id}" data-f="stop" inputmode="decimal" value="${esc(w.stop??'')}" aria-label="${esc(w.name)} 손절가"></td>
@@ -985,8 +1001,10 @@ const YT_SEC={learn:['주식 배우기','기초·차트·재무제표 강의 중
 const fmtV=v=>v==null?'조회수 –':v>=1e4?'조회수 '+nf(v/1e4,v>=1e5?0:1)+'만':'조회수 '+nf(v);
 const fmtD=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}시간 ${m}분`:`${m}분`};
 function renderYT(){const subs=Array.isArray(opt('youtube').subs)&&opt('youtube').subs.length?opt('youtube').subs:['live','learn','today','breaking','channels'];
-  if(!subs.includes(S.ytS))S.ytS=subs[0];for(const b of $('#ytSec').children){b.hidden=!subs.includes(b.dataset.s);b.setAttribute('aria-pressed',b.dataset.s===S.ytS)}
-  const live=S.ytS==='live';$('#ytLive').hidden=!live;$('#ytRec').hidden=live;if(live)renderYTLive();else renderYTRec()}
+  if(!subs.includes(S.ytS))S.ytS=subs[0];const live=S.ytS==='live',al=subs.filter(s=>s!=='live');if(!live)YL.algo=S.ytS;
+  for(const b of $('#ytSec').children){const a=b.dataset.s==='algo';b.hidden=a?!al.length:!subs.includes('live');b.setAttribute('aria-pressed',a?!live:live)}
+  $('#ytAlgo').hidden=live;for(const b of $('#ytAlgo').children){b.hidden=!al.includes(b.dataset.s);b.setAttribute('aria-pressed',b.dataset.s===S.ytS)}
+  $('#ytLive').hidden=!live;$('#ytRec').hidden=live;if(live)renderYTLive();else renderYTRec()}
 function renderYTRec(){const R=S.ytRec,[t,sub]=YT_SEC[S.ytS];
   if(!R){$('#ytRec').innerHTML=`<h2>${t}</h2><p class="empty">추천 목록이 아직 없습니다</p>`;return}
   if(S.ytS==='channels'){$('#ytRec').innerHTML=`<h2>${t}</h2><p class="sub">${sub} · ${esc(R.asof)} 수집</p><div class="vids">${(R.channels||[]).filter(c=>okUrl(c.url)).map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)} ↗</b><span>구독자 ${c.subs>=1e4?nf(c.subs/1e4,1)+'만':nf(c.subs)}</span></a>`).join('')||'<p class="empty">채널 정보 없음</p>'}</div>`;return}
@@ -994,9 +1012,9 @@ function renderYTRec(){const R=S.ytRec,[t,sub]=YT_SEC[S.ytS];
   $('#ytRec').innerHTML=`<h2>${t}</h2><p class="sub">${sub} · ${esc(R.asof)} 수집 · 제목을 누르면 유튜브에서 열림</p><div class="vids">${L.filter(v=>okUrl(v.url)).map(v=>`<a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b><span>${esc(v.channel||'')}${v.subs?` (구독 ${v.subs>=1e4?nf(v.subs/1e4,1)+'만':nf(v.subs)})`:''}</span><br><span class="num">${fmtV(v.views)}${v.date?' · '+esc(v.date):''}${v.duration?' · '+fmtD(v.duration):''}</span></a>`).join('')||'<p class="empty">해당 영상이 없습니다</p>'}</div><div class="srcs">${srcRow([R.src])}</div>`}
 /* 라이브 분석: 채널 목록의 원본은 보드 db ytch 하나다(편집기도 이 목록을 읽고 고친다).
    ytreq/<채널 id> = '지금 분석' 요청(보드가 씀), ytstate/<채널 id> = 진행 상태(예약 작업이 씀), ytstate/task = 예약 작업의 마지막 확인, ytlive/<영상 id> = 분석 결과.
-   ytq/<영상 id> = 분석할 목록(status run 분석 중·wait 예약·ask 확인 대기·done 완료·skip 제외·fail 못 함), ytreq/<영상 id> = 목록에서 누른 '분석 확정'({hide:true}면 목록에서 빼기) */
+   ytq/<영상 id> = 분석할 목록(status run 분석 중·wait 예약·ask 확인 대기·done 완료·skip 제외·fail 못 함), ytreq/<영상 id> = 목록에서 누른 '분석 확정', 링크로 직접 넣은 영상({add:true}), ytthumb/<영상 id> = 작은 썸네일(예약 작업이 Aside로 캡처)({hide:true}면 목록에서 빼기) */
 const YT_PARTS=['summary','timeline','ppf','posneg','mentions','reviewNote','trendFlow','visual','study'],YT_DOW=[...'월화수목금토일'];
-const YL={ch:[],st:{},rq:{},q:[],doc:{},tab:'',tag:'',grp:{},more:{},full:false,ready:false,open:null,del:null,delV:null,msg:'',sel:'',vid:null,pend:false,emit:null};
+const YL={ch:[],st:{},rq:{},q:[],doc:{},tab:'',tag:'',grp:{},more:{},full:false,ready:false,open:null,del:null,delV:null,msg:'',sel:'',algo:'',th:{},qok:false,vid:null,pend:false,emit:null};
 const ytNorm=u=>{let s=String(u||'').trim();try{s=decodeURIComponent(s)}catch(e){}if(s[0]==='@')s='https://www.youtube.com/'+s;if(!/^https?:\/\//.test(s))s='https://'+s;
   const m=/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(@[^\/?#\s]+|channel\/UC[\w-]{20,}|c\/[^\/?#\s]+|user\/[^\/?#\s]+)(\/(?:videos|streams))?(?=[\/?#]|$)/.exec(s),pl=/^https?:\/\/(?:www\.|m\.)?youtube\.com\/playlist\?(?:.*&)?list=([\w-]{10,})/.exec(s);return pl?'https://www.youtube.com/playlist?list='+pl[1]:m?'https://www.youtube.com/'+m[1]+(m[2]||''):''};
 const YT_W={new:'새 영상마다 자동 분석',ask:'목록에만 올리기',live:'라이브 시간에 맞춰 자동 분석'};
@@ -1044,11 +1062,12 @@ function ytForm(c){return`<form class="f ytf" data-w="${esc(c.watch)}" data-ytsa
     <div class="wide fdf"><button class="btn pri" type="submit">저장</button>${YL.del===c.id?`<button class="btn" type="button" data-ytdel2="${esc(c.id)}" style="color:var(--up)">정말 삭제</button><button class="btn" type="button" data-ytno>취소</button><span class="note">채널과 자동 분석이 없어져요. 지난 분석은 남아요.</span>`:`<button class="btn" type="button" data-ytdel="${esc(c.id)}">채널 삭제</button>`}<span class="note">결과물 고르기와 지시문은 보드 편집기의 '유튜브 라이브'에 있어요.</span></div></form>`}
 function renderYTCh(force){const el=$('#ytChs');if(!force&&el.contains(document.activeElement)&&document.activeElement.matches('form input,form select')){YL.pend=true;return}YL.pend=false;
   const k=ytCheck();$('#ytTask').textContent=YL.ch.length?k.text:'';$('#ytTask').hidden=!YL.ch.length;
-  el.innerHTML=YL.ch.length?`<ul class="ytl">${YL.ch.map(c=>{const[s,m]=ytStat(c),n=ytNext(c),id=esc(c.id),busy=s==='분석 중'||s==='요청함';return`<li><div class="ytr"><div><a class="ytn" href="${esc(c.channelUrl)}" target="_blank" rel="noopener">${esc(ytName(c))}</a><span class="note"> ${YT_W[c.watch]}${c.watch==='live'?` · ${esc((c.liveDays||[]).join('·')||'요일 없음')} ${esc(c.liveStart||'')}~${esc(c.liveEnd||'시각 없음')}`:''}</span>
+  el.innerHTML=YL.ch.length?`<ul class="ytl">${YL.ch.map(c=>{const[s,m]=ytStat(c),n=ytNext(c),id=esc(c.id),busy=s==='분석 중'||s==='요청함';return`<li${YL.open===c.id?' class="op"':''}><div class="ytr"><div><a class="ytn" href="${esc(c.channelUrl)}" target="_blank" rel="noopener">${esc(ytName(c))}</a><span class="note"> ${YT_W[c.watch]}${c.watch==='live'?` · ${esc((c.liveDays||[]).join('·')||'요일 없음')} ${esc(c.liveStart||'')}~${esc(c.liveEnd||'시각 없음')}`:''}</span>
+      <a class="ytu" href="${esc(c.channelUrl)}" target="_blank" rel="noopener">${esc(ytShort(c.channelUrl))} ↗</a>
       <p class="ytm"><span class="chip">${s}</span> <span>${esc(m)}</span></p><p class="note">${c.watch==='live'?c.enabled?n?`다음 자동 분석 ${n} 이후`:'요일과 끝나는 시각을 정하면 자동으로 분석해요':'자동 분석이 꺼져 있어요':c.enabled?'':'새 영상 확인이 꺼져 있어요'}${c.match?`제목 조건: ${esc(c.match)}`:''}${c.skip?` · 빼는 말: ${esc(c.skip)}`:''}</p></div>
-      <div class="fdf"><label class="ytsw"><input type="checkbox" data-yten="${id}"${c.enabled?' checked':''}>${c.watch==='live'?'자동 분석':'새 영상 확인'}</label><button class="btn" type="button" data-ytrun="${id}"${busy?' disabled':''}>최신 영상 분석</button><button class="btn" type="button" data-ytopen="${id}" aria-expanded="${YL.open===c.id}">${YL.open===c.id?'닫기':'설정'}</button></div></div>${YL.open===c.id?ytForm(c):''}</li>`}).join('')}</ul>`
-    :`<p class="empty">${YL.ready?'아직 등록한 채널이 없어요. 아래에 채널 링크를 넣어 주세요.':S.db?'채널 목록을 불러오는 중이에요.':'이 화면에서는 저장소에 연결되지 않아 채널을 넣을 수 없어요.'}</p>`;
-  const b=$('#ytAddBox');if(YL.ready&&!YL.ch.length&&!b.dataset.t){$('#ytSet').open=b.open=true;b.dataset.t='1'}$('#ytSetN').textContent=YL.ch.length?`${YL.ch.length}곳 · ${k.text}`:'';$('#ytMsg').textContent=YL.msg;ytWhen()}
+      <div class="fdf"><label class="ytsw"><input type="checkbox" data-yten="${id}"${c.enabled?' checked':''}>${c.watch==='live'?'자동 분석':'새 영상 확인'}</label><button class="btn" type="button" data-ytrun="${id}"${busy?' disabled':''}>최신 영상 분석</button><button class="btn" type="button" data-ytopen="${id}" aria-expanded="${YL.open===c.id}">${YL.open===c.id?'닫기':'편집'}</button></div></div>${YL.open===c.id?ytForm(c):''}</li>`}).join('')}</ul>`
+    :`<p class="empty">${YL.ready?'아직 등록한 채널이 없어요. 위의 채널 추가를 눌러 링크를 넣어 주세요.':S.db?'채널 목록을 불러오는 중이에요.':'이 화면에서는 저장소에 연결되지 않아 채널을 넣을 수 없어요.'}</p>`;
+  const b=$('#ytAddBox');if(YL.ready&&!YL.ch.length&&!b.dataset.t){b.open=true;b.dataset.t='1'}$('#ytSetN').textContent=`${YL.ch.length?YL.ch.length+'곳에서 새 영상을 찾아요. ':''}이름이나 주소를 누르면 유튜브에서 열려요. 가상화폐 영상은 언제나 빼고 주식만 분석해요.`;$('#ytMsg').textContent=YL.msg;ytWhen()}
 $('#ytAdd').innerHTML=ytCore({channelUrl:'',watch:'new',liveDays:[...'월화수목금'],liveStart:'07:30',liveEnd:'09:00',analyzeDelayMin:30})+`<label class="wide ytsw"><input type="checkbox" name="first" checked>가장 최근 영상도 한 번 분석해 보기</label>
   <div class="wide fdf"><button class="btn pri" type="submit">채널 추가</button><span class="note" id="ytWhen"></span></div>
   <p class="wide note" style="margin:0">분석은 이 화면이 아니라 예약 작업이 해요. 한 시간에 한 번 확인하므로 바로 시작하지 않을 수 있고, 컴퓨터와 Claude 앱이 켜져 있어야 해요.</p>`;
@@ -1069,30 +1088,69 @@ async function ytOps(db,ops){let n=0;const skip=[];const have=new Map((await db.
 const ytList=()=>YL.ch.map(c=>({...c,chName:ytName(c)}));
 /* 영상 목록: 분석 중·예약·확인 대기·완료를 채널별로 */
 const YQ=[['run','분석 중','지금 읽고 있어요'],['wait','예약','차례로 자동 분석'],['ask','확인 대기','확정하면 분석해요'],['done','완료','분석을 볼 수 있어요'],['skip','제외·실패','분석하지 않는 영상']];
+const ytShort=u=>{let s=String(u||'').replace(/^https?:\/\/(www\.)?/,'');try{s=decodeURIComponent(s)}catch(e){}return s};
 const ytQst=x=>{const r=YL.rq[x.vid],n=(+r?.ts||0)>(+x.reqTs||0);if(n&&x.status!=='run'&&x.status!=='done')return r.hide?'skip':'wait';if(x.status==='run'&&Date.now()-(+x.upd||0)>3*36e5)return'wait';return x.status==='fail'?'skip':x.status};
 const ytTags=t=>t?.length?`<div class="ytgs">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:'';
 const ytKind=l=>l?'<span class="kind lv">라이브</span>':'<span class="kind">동영상</span>';
-function ytQueue(){const keep=Math.max(1,+opt('youtube').keepDays||14),lim=new Date(Date.now()+9*36e5-keep*864e5).toISOString().slice(0,10),nm=Object.fromEntries(YL.ch.map(c=>[c.id,ytName(c)]));
-  const all=YL.q.map(x=>({...x,st:ytQst(x)})).filter(x=>x.st==='done'?!x.doneAt||x.doneAt.slice(0,10)>=lim:x.st!=='skip'||(x.at||'')>=lim),cnt=k=>all.filter(x=>x.st===k).length;
+function ytQueue(){const keep=Math.max(1,+opt('youtube').keepDays||14),lim=new Date(Date.now()+9*36e5-keep*864e5).toISOString().slice(0,10),nm={direct:'직접 넣은 영상',...Object.fromEntries(YL.ch.map(c=>[c.id,ytName(c)]))};
+  const all=ytAll().map(x=>({...x,st:ytQst(x)})).filter(x=>x.st==='done'?!x.doneAt||x.doneAt.slice(0,10)>=lim:x.st!=='skip'||(x.at||'')>=lim),cnt=k=>all.filter(x=>x.st===k).length;
   if(!YL.tab)YL.tab=cnt('done')||!all.length?'done':cnt('run')?'run':'ask';const L=all.filter(x=>x.st===YL.tab),tc={};for(const x of L)for(const t of x.tags||[])tc[t]=(tc[t]||0)+1;
   const tags=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,14);if(YL.tag&&!tc[YL.tag])YL.tag='';const F=L.filter(x=>!YL.tag||(x.tags||[]).includes(YL.tag)),G=new Map();for(const x of F){if(!G.has(x.ch))G.set(x.ch,[]);G.get(x.ch).push(x)}
-  const ord=YL.ch.map(c=>c.id),gs=[...G].sort((a,b)=>(ord.indexOf(a[0])+1||99)-(ord.indexOf(b[0])+1||99)),k=ytCheck();
+  const ord=YL.ch.map(c=>c.id),gs=[...G].sort((a,b)=>(a[0]==='direct'?0:ord.indexOf(a[0])+1||99)-(b[0]==='direct'?0:ord.indexOf(b[0])+1||99)),k=ytCheck();
   const row=x=>{const q=YL.rq[x.vid],asked=(+q?.ts||0)>(+x.reqTs||0)&&!q?.hide,u=/^[\w-]{11}$/.test(x.vid)?'https://www.youtube.com/watch?v='+x.vid:'';
     const say=x.st==='wait'?asked?`확정했어요. ${k.when?k.when+'쯤 시작해요.':k.text}`:x.why||(k.when?`${k.when}쯤부터 차례로 분석해요.`:'차례를 기다려요.'):x.st==='done'?x.headline||'':x.st==='run'?'자막을 읽고 분석하는 중이에요.':x.st==='skip'?q?.hide?'목록에서 뺐어요.':x.why||'':x.why||'';
-    return`<li${x.vid===YL.vid&&x.st==='done'?' class="on"':''}><div>${x.st==='done'?`<button class="t" type="button" data-yv="${esc(x.vid)}">${esc(x.title)}</button>`:`<a class="t" href="${u}" target="_blank" rel="noopener">${esc(x.title)}</a>`}${say?`<p>${esc(say)}</p>`:''}
-      <p class="note">${ytKind(x.live)}<span class="num">${esc(String(x.at||'').slice(5))}</span> 올라옴 · ${fmtD(x.dur)||'길이 모름'}${x.st==='done'&&x.doneAt?` · <span class="num">${esc(x.doneAt.slice(5))}</span> 분석`:''}</p>${ytTags(x.tags)}</div>
+    return`<li${x.vid===YL.vid&&x.st==='done'?' class="on"':''}>${ytTh(x,x.st==='done')}<div class="bd">${x.st==='done'?`<button class="t" type="button" data-yv="${esc(x.vid)}">${esc(x.title)}</button>`:`<a class="t" href="${u}" target="_blank" rel="noopener">${esc(x.title||u)}</a>`}${say?`<p>${esc(say)}</p>`:''}
+      <p class="note">${x.at?`${ytKind(x.live)}${x.ch==='direct'&&x.channel?esc(x.channel)+' · ':''}<span class="num">${esc(String(x.at).slice(5))}</span> 올라옴 · ${fmtD(x.dur)||'길이 모름'}`:'제목과 길이는 분석을 시작할 때 확인해요'}${x.st==='done'&&x.doneAt?` · <span class="num">${esc(x.doneAt.slice(5))}</span> 분석`:''}</p>${ytTags(x.tags)}</div>
       ${x.st==='ask'?`<div class="fdf"><button class="btn pri" type="button" data-yqgo="${esc(x.vid)}">분석 확정</button><button class="btn" type="button" data-yqno="${esc(x.vid)}">목록에서 빼기</button></div>`:x.st==='done'?`<div class="fdf"><button class="btn" type="button" data-yv="${esc(x.vid)}">분석 보기</button></div>`:x.st==='wait'&&!asked?`<div class="fdf"><button class="btn" type="button" data-yqgo="${esc(x.vid)}">먼저 분석</button><button class="btn" type="button" data-yqno="${esc(x.vid)}">목록에서 빼기</button></div>`:''}</li>`};
   const none={done:'아직 분석을 마친 영상이 없어요.',run:'지금 분석 중인 영상이 없어요.',wait:'예약된 영상이 없어요. 새 영상이 올라오면 여기에 모여요.',ask:'확인을 기다리는 영상이 없어요.',skip:'제외한 영상이 없어요.'};
   const h=`<h2>영상 목록</h2><p class="sub">${esc(k.text)}</p><div class="yqs" role="group" aria-label="목록 고르기">${YQ.map(([id,l,d])=>`<button type="button" data-yqs="${id}" aria-pressed="${id===YL.tab}"><b class="num">${cnt(id)}</b>${l}<br><span>${d}</span></button>`).join('')}</div>
     ${YL.qmsg?`<p class="dstat" role="status">${esc(YL.qmsg)}</p>`:''}${tags.length>1?`<div class="yqt" role="group" aria-label="주제로 거르기">${tags.map(([t,n])=>`<button type="button" data-yqtag="${esc(t)}" aria-pressed="${t===YL.tag}">${esc(t)} <span class="num">${n}</span></button>`).join('')}</div>`:''}
     ${gs.map(([c,a])=>{const m=YL.more[YL.tab+c]?a:a.slice(0,6),g=YL.tab+':'+c;return`<details class="yqg" data-g="${esc(g)}"${YL.grp[g]===false?'':' open'}><summary>${esc(nm[c]||a[0].channel||'지운 채널')} <span class="note num">${a.length}개</span></summary><ul class="yqi">${m.map(row).join('')}</ul>${a.length>m.length?`<button class="btn" type="button" data-yqmore="${esc(YL.tab+c)}">${a.length-m.length}개 더 보기</button>`:''}</details>`}).join('')||`<p class="empty">${none[YL.tab]}</p>`}`;
-  if(YL.qh!==h){YL.qh=h;$('#ytQ').innerHTML=h}}
+  if(YL.qh!==h){YL.qh=h;$('#ytQ').innerHTML=h}ytJobs();ytThumbs()}
+/* 링크로 직접 넣은 영상: 예약 작업이 아직 못 본 것은 요청(ytreq)만 있으므로 목록에 임시 줄을 만든다 */
+function ytAll(){if(!YL.qok)return YL.q;const has=new Set(YL.q.map(x=>x.vid)),old=Date.now()-2*864e5;
+  return[...Object.entries(YL.rq).filter(([v,r])=>r?.add&&!r.hide&&!has.has(v)&&/^[\w-]{11}$/.test(v)&&!(YL.q.length>=400&&+r.ts<old)).map(([v,r])=>({vid:v,ch:'direct',channel:'',title:'',status:'wait',ts:(+r.ts||0)/1000,at:'',dur:0,tags:[],why:'',add:true,tmp:true})),...YL.q]}
+const ytVids=t=>[...new Set([...String(t||'').replace(/&amp;/g,'&').matchAll(/(?:youtube\.com\/(?:watch\?(?:[^\s"'<>#]*?&)?v=|live\/|shorts\/|embed\/|v\/)|youtu\.be\/)([\w-]{11})(?![\w-])/g)].map(m=>m[1]))].slice(0,10);
+const ytGoSay=t=>{$('#ytGoMsg').textContent=t};
+async function ytPut(text){const ids=ytVids(text);
+  if(!ids.length){const u=ytNorm(String(text||'').trim().split(/\s+/)[0]);if(!u)return ytGoSay('유튜브 영상 링크를 찾지 못했어요. 예: https://www.youtube.com/watch?v=… 또는 https://youtu.be/…');
+    $('#ytAddBox').open=true;$('#ytAdd').elements.channelUrl.value=u;ytWhen();$('#ytSet').scrollIntoView({block:'start'});return ytGoSay('채널·재생목록 링크라서 아래 채널 추가 칸에 넣어 두었어요. 확인하고 추가를 눌러 주세요.')}
+  if(!S.db||!YL.qok)return ytGoSay(S.db?'목록을 불러오는 중이에요. 잠시 뒤 다시 넣어 주세요.':'이 화면에서는 저장할 수 없어요. Claude에서 연 보드에서 넣어 주세요.');
+  let n=0,see='';const msg=[];for(const id of ids){const q=ytAll().find(x=>x.vid===id),st=q&&ytQst(q);
+    if(st==='done'){see=id;msg.push('이미 분석한 영상이라 아래에 열었어요.');continue}if(st==='run'||(st==='wait'&&(q.tmp||(+YL.rq[id]?.ts||0)>(+q.reqTs||0)))){msg.push('이미 대기열에 있는 영상이에요.');continue}
+    if(/^가상화폐/.test(q?.why||'')){msg.push('가상화폐 영상은 분석하지 않아요.');continue}
+    const r={ts:Date.now()+n,at:nowTs(),add:true};try{await S.db.doc('ytreq/'+id).set(r);YL.rq[id]=r;n++}catch(e){msg.push('저장하지 못한 영상이 있어요. 다시 넣어 주세요.')}}
+  if(n){$('#ytUrl').value='';const k=ytCheck();msg.unshift(`영상 ${n}개를 대기열에 넣었어요. ${k.when?k.when+'쯤 시작해요.':k.text}`)}
+  ytGoSay([...new Set(msg)].join(' '));ytQueue();if(see){YL.vid=see;ytShow(true)}}
+/* 작업 대기열: 접수 → 자막 받기 → 분석 → 저장. 단계는 실제 상태, 분석 중 %는 지난 기록으로 어림한 시간(est)에 견준 값이라 '예상'이라고 쓴다 */
+const YJ=['접수','자막 받기','분석','저장'];
+const ytPct=x=>{if(x.st==='done')return 100;if(x.st!=='run')return x.tmp?0:5;const el=Math.max(0,(Date.now()-(+x.upd||0))/1e3),est=+x.est||180;return Math.round(Math.min(95,20+75*el/est))};
+function ytJobs(){const now=Date.now(),L=ytAll().map(x=>({...x,st:ytQst(x)})),asked=x=>(+YL.rq[x.vid]?.ts||0)>(+x.reqTs||0),run=L.filter(x=>x.st==='run'),wait=L.filter(x=>x.st==='wait').sort((a,b)=>asked(b)-asked(a)||(asked(a)?(+YL.rq[a.vid].ts)-(+YL.rq[b.vid].ts):(+b.ts||0)-(+a.ts||0)));
+  const fin=L.filter(x=>x.st==='done'&&now-(+x.upd||0)<3*36e5).sort((a,b)=>b.upd-a.upd).slice(0,5),bad=L.filter(x=>x.add&&x.st==='skip'&&!YL.rq[x.vid]?.hide&&now-(+x.upd||0)<864e5);YL.job=[...run,...wait,...fin];
+  const row=(x,i)=>{const u='https://www.youtube.com/watch?v='+x.vid,cur=x.st==='done'?4:x.st==='run'?2:x.tmp?0:1,no=x.st==='skip';
+    return`<li>${ytTh(x,x.st==='done')}<div class="bd"><a class="t" href="${u}" target="_blank" rel="noopener">${esc(x.title||ytShort(u))}</a>${no?`<p class="note"><b>${x.status==='fail'?'분석하지 못했어요':'분석하지 않아요'}</b> · ${esc(x.why||'')}</p>`:`<div class="ypr"><div class="ypb${x.st==='run'?' go':''}" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" data-jb="${esc(x.vid)}"><i></i></div><b class="num" data-jp="${esc(x.vid)}"></b></div>
+      <ol class="yst">${YJ.map((s,k)=>`<li class="${k<cur?'ok':k===cur?'on':''}">${k<cur?'✓ ':''}${s}</li>`).join('')}</ol><p class="note" data-jt="${esc(x.vid)}" data-i="${i}"></p>`}</div>
+      ${x.st==='done'?`<button class="btn" type="button" data-yv="${esc(x.vid)}">분석 보기</button>`:x.st==='wait'?`<button class="btn" type="button" data-yjx="${esc(x.vid)}">취소</button>`:''}</li>`};
+  const n=run.length+wait.length,W=YL.jall?wait:wait.slice(0,8),h=`<div class="yjh"><h3>작업 대기열</h3><span class="note">분석 중 ${run.length} · 대기 ${wait.length} · 방금 완료 ${fin.length}</span></div>${n?`<div class="ypr"><div class="ypb" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" data-jb="*"><i></i></div><b class="num" data-jp="*"></b></div>`:''}<p class="note" id="ytJn" style="margin:6px 0 0"></p>
+    ${n||fin.length||bad.length?`<ul class="yjl">${[...run.map(row),...W.map(row),...fin.map(row),...bad.map(row)].join('')}</ul>${wait.length>W.length?`<button class="btn" type="button" data-yjall>대기 ${wait.length-W.length}개 더 보기</button>`:''}`:''}`;
+  if(YL.jh!==h){YL.jh=h;$('#ytJobs').innerHTML=h}ytTick()}
+function ytTick(){const J=YL.job||[],root=$('#ytJobs');if(!root.firstChild)return;const set=(v,p)=>{const b=root.querySelector(`[data-jb="${v}"]`),t=root.querySelector(`[data-jp="${v}"]`);if(b){b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p)}if(t)t.textContent=p+'%'};
+  const k=ytCheck(),nx=Date.parse(YL.st.task?.nextRunAt||''),left=nx-Date.now(),act=J.some(x=>x.st!=='done'),soon=!k.late&&left<=0;let sum=0;
+  for(const x of J){const p=ytPct(x);sum+=p;set(x.vid,p);const t=root.querySelector(`[data-jt="${x.vid}"]`);if(!t)continue;
+    const el=(Date.now()-(+x.upd||0))/1e3,rm=(+x.est||180)-el,q=YL.rq[x.vid],ask=(+q?.ts||0)>(+x.reqTs||0);t.textContent=x.st==='done'?`${String(x.doneAt||'').slice(5)}에 마쳤어요.`:x.st==='run'?rm>0?`자막을 읽고 분석하는 중이에요 · 예상 ${rm>=60?Math.ceil(rm/60)+'분':Math.ceil(rm/10)*10+'초'} 남음`:'마무리하는 중이에요. 예상보다 조금 더 걸리고 있어요.':`${+t.dataset.i+1}번째 차례${ask?' · 직접 요청':''}${x.why?' · '+x.why:''}`}
+  if(J.length)set('*',Math.round(sum/J.length));const o=$('#ytJn');if(o)o.textContent=!act?'기다리는 작업이 없어요. '+k.text:k.late?k.text:soon?'지금 확인할 차례예요. 새 영상과 자막을 받는 중일 수 있어요.':Number.isFinite(left)?`다음 확인까지 ${left>=6e4?Math.ceil(left/6e4)+'분':Math.ceil(left/1e3)+'초'} (${ytKst(nx)}쯤) · 분석 중 %는 지난 기록으로 어림한 값이에요`:k.text}
+setInterval(()=>{if($('#v-'+secTab('youtube')).classList.contains('on')&&S.ytS==='live'&&!document.hidden)ytTick()},1000);
+/* 작은 썸네일: 보이는 영상만 한 번씩 읽는다. 아직 캡처 전이면 2분 뒤 다시 본다 */
+const ytTh=(x,see)=>see?`<button class="yth" type="button" data-yv="${esc(x.vid)}" data-th="${esc(x.vid)}" aria-label="${esc(x.title)} 분석 보기">▶</button>`:`<a class="yth" href="https://www.youtube.com/watch?v=${esc(x.vid)}" target="_blank" rel="noopener" data-th="${esc(x.vid)}" aria-label="유튜브에서 영상 열기">▶</a>`;
+function ytThumbs(){for(const el of document.querySelectorAll('#ytLive [data-th]')){const v=el.dataset.th,c=YL.th[v];if(el.firstElementChild)continue;
+    if(c?.img){const i=new Image();i.alt='';i.src=c.img;el.replaceChildren(i);continue}if(!S.db||!/^[\w-]{11}$/.test(v)||(c&&Date.now()-c.t<12e4))continue;YL.th[v]={t:Date.now()};
+    S.db.doc('ytthumb/'+v).get().then(s=>{const g=s.exists&&s.data().img;if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(g||'')){YL.th[v]={img:g};ytThumbs()}}).catch(()=>{})}}
 function renderYTLive(){renderYTCh();const d=YL.q.filter(x=>x.status==='done').sort((a,b)=>(+b.ts||0)-(+a.ts||0));if(!d.some(x=>x.vid===YL.vid))YL.vid=d[0]?.vid||null;ytQueue();ytShow()}
 /* 분석 한 편: 고를 때만 불러온다 */
 async function ytShow(go){const id=YL.vid,put=h=>{if(YL.html!==h){YL.html=h;$('#yt').innerHTML=h;return true}};
   if(!id)return put('');if(!YL.doc[id]&&S.db){put('<div class="card"><p class="empty">분석을 불러오는 중이에요.</p></div>');try{const s=await S.db.doc('ytlive/'+id).get();YL.doc[id]=s.exists?{...s.data(),vid:id}:{none:1}}catch(e){put('<div class="card"><p class="empty">분석을 불러오지 못했어요. 목록에서 다시 눌러 주세요.</p></div>');return}if(YL.vid!==id)return}
   const v=YL.doc[id];if(!v)return put('');if(v.none)return put('<div class="card"><p class="empty">이 영상의 분석을 찾지 못했어요.</p></div>');
-  $('#yt').style.setProperty('--yt-top',(document.querySelector('nav.tabs')?.offsetHeight||60)-1+'px');if(put(ytDoc(v)))ytStocks(v);if(go)$('#yt').scrollIntoView({behavior:'auto',block:'start'})}
+  $('#yt').style.setProperty('--yt-top',(document.querySelector('nav.tabs')?.offsetHeight||60)-1+'px');if(put(ytDoc(v)))ytStocks(v);ytThumbs();if(go)$('#yt').scrollIntoView({behavior:'auto',block:'start'})}
 const ytHms=s=>{s=Math.max(0,Math.floor(+s||0));const h=Math.floor(s/3600);return(h?h+':'+ytP2(Math.floor(s%3600/60)):Math.floor(s%3600/60))+':'+ytP2(s%60)};
 /* 영상에서 말한 숫자 그래프: 한 가지 색, 값은 글자로 함께 */
 function ytGraph(g,ts){const R=g.rows,mx=Math.max(...R.map(x=>Math.abs(x.value)))||1,f=v=>nf(v,Number.isInteger(v)?0:Math.min(2,String(v).split('.')[1]?.length||0))+(g.unit?' '+esc(g.unit):'');let b;
@@ -1114,7 +1172,7 @@ function ytDoc(v){const sh=opt('youtube').parts,on=k=>(!Array.isArray(sh)||!sh.l
   const ul=(a,e)=>a.length?`<ul class="yti">${a.map(li).join('')}</ul>`:`<p class="empty">${e}</p>`,card=(t,sub,h)=>`<div class="card"><h2>${t}</h2><p class="sub">${sub}</p>${h}</div>`,no='영상에서 다루지 않았어요';
   const part=v.coverTo&&v.dur&&v.coverTo<v.dur-60,df=v.diff,N=[],sec=(id,l,h)=>{if(!h)return'';N.push([id,l]);return`<div id="yts-${id}" style="scroll-margin-top:calc(var(--yt-top,60px) + 76px)">${h}</div>`},T=A('timeline');
   let h=sec('top','한눈에',`<div class="card"><div class="yt-h">${ytKind(v.live)}${okUrl(v.channelUrl)?`<a class="src" href="${esc(v.channelUrl)}" target="_blank" rel="noopener">${esc(v.channel)}</a>`:esc(v.channel)}<span class="num">${esc(v.date)} ${esc(v.start||'')}</span><span class="num">${hms(v.dur)}</span></div>
-    <h1 style="font-size:clamp(20px,2.4vw,26px)">${esc(v.title)}</h1>${ytTags(v.tags)}${v.headline?`<p class="yhl">${esc(v.headline)}</p>`:''}${on('summary')?ul(A('summary'),no):''}${v.quote?.text?`<p class="ytq">“${esc(v.quote.text)}” <span class="note">${esc(v.quote.who||'')}</span> ${ts(v.quote.s)}</p>`:''}
+    <div class="yhd">${ytTh(v)}<div><h1 style="font-size:clamp(20px,2.4vw,26px)">${esc(v.title)}</h1>${ytTags(v.tags)}${v.headline?`<p class="yhl">${esc(v.headline)}</p>`:''}</div></div>${on('summary')?ul(A('summary'),no):''}${v.quote?.text?`<p class="ytq">“${esc(v.quote.text)}” <span class="note">${esc(v.quote.who||'')}</span> ${ts(v.quote.s)}</p>`:''}
     ${v.note?`<p class="note">${esc(v.note)}</p>`:''}<p class="note">${esc(v.cap||'자막')}으로 분석했어요${part?`(앞 ${hms(v.coverTo)}까지만)`:''}. 이름과 숫자는 틀릴 수 있으니 시각을 눌러 확인하세요. 출연자의 말을 정리한 것이고 매수·매도 권유가 아니에요.</p>
     <div class="srcs">${base?`<a class="src" href="${base}" target="_blank" rel="noopener">영상 원본</a>`:''}<span>${esc(v.asof||'')} 분석</span>${YL.delV===v.vid?`<button class="tbtn" type="button" data-ytx2="${esc(v.vid)}" style="color:var(--up)">정말 삭제</button><button class="tbtn" type="button" data-ytno>취소</button>`:`<button class="tbtn" type="button" data-ytx="${esc(v.vid)}">이 분석 삭제</button>`}</div></div>`);
   if(on('timeline'))h+=sec('time','타임라인·스크립트',card('타임라인과 스크립트','제목을 누르면 그 구간 내용을 풀어 쓴 글이 펼쳐지고, 시각을 누르면 영상 장면으로 가요',T.length?`${base?`<div class="ystrip" aria-label="영상 구성">${T.map((x,i)=>{const e=T[i+1]?.s??v.dur??x.s+60,s0=i?x.s:0;return`<a href="${at(x.s)}" target="_blank" rel="noopener" style="flex:${Math.max(1,e-s0)} 1 0" title="${hms(x.s)} ${esc(x.title)}" aria-label="${hms(x.s)} ${esc(x.title)}"></a>`}).join('')}</div><p class="note">막대 하나가 주제 하나예요. 길수록 오래 다뤘어요.</p>`:''}
@@ -1141,7 +1199,17 @@ function ytDoc(v){const sh=opt('youtube').parts,on=k=>(!Array.isArray(sh)||!sh.l
     else if('ytopen' in d){YL.open=YL.open===d.ytopen?null:d.ytopen;YL.del=null;renderYTCh(true)}else if('ytdel' in d){YL.del=d.ytdel;renderYTCh(true)}else if('ytno' in d){YL.del=null;renderYTCh(true)}
     else if('ytdel2' in d){const n=ytName(YL.ch.find(c=>c.id===d.ytdel2)||{});ytDo(db=>ytDrop(db,d.ytdel2),`'${n}' 채널을 지웠어요. 지난 분석은 남아 있어요.`).then(()=>{YL.open=YL.del=null;renderYT()})}});
   el.addEventListener('focusout',()=>{if(YL.pend)setTimeout(()=>renderYTCh(),0)});
-  ytWhen();$('#ytQ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  ytWhen();
+  /* 영상 링크 넣기: 붙여넣으면 바로, 끌어다 놓으면 유튜브 화면 어디서나 */
+  const on=()=>$('#v-'+secTab('youtube')).classList.contains('on')&&S.ytS==='live',V=$('#ytLive'),drag=k=>V.classList.toggle('ydrag',k),dt=t=>[t.getData('text/uri-list'),t.getData('text/plain'),t.getData('text/html')].find(x=>ytVids(x).length)||t.getData('text/uri-list')||t.getData('text/plain');
+  $('#ytGo').addEventListener('submit',e=>{e.preventDefault();ytPut($('#ytUrl').value)});
+  document.addEventListener('paste',e=>{const t=e.target;if(!on()||(t.id!=='ytUrl'&&t.closest?.('input,textarea,select,[contenteditable]')))return;const x=e.clipboardData?.getData('text')||'';if(ytVids(x).length){e.preventDefault();ytPut(x)}});
+  document.addEventListener('dragover',e=>{if(!on()||![...(e.dataTransfer?.types||[])].some(t=>/^text\//.test(t)))return;e.preventDefault();e.dataTransfer.dropEffect='copy';drag(true)});
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)drag(false)});document.addEventListener('dragend',()=>drag(false));
+  document.addEventListener('drop',e=>{drag(false);if(!on())return;const x=dt(e.dataTransfer);if(!x)return;e.preventDefault();ytPut(x)});
+  $('#ytJobs').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('yjall' in d){YL.jall=true;ytJobs();ytThumbs()}else if('yv' in d){YL.vid=d.yv;YL.delV=null;YL.full=false;ytShow(true);ytQueue()}
+    else if('yjx' in d&&S.db){const id=d.yjx,q=YL.q.find(x=>x.vid===id),r={ts:Date.now(),at:nowTs(),hide:true};(q?S.db.doc('ytreq/'+id).set(r):S.db.doc('ytreq/'+id).delete()).then(()=>{if(q)YL.rq[id]=r;else delete YL.rq[id];ytGoSay('대기열에서 뺐어요.');ytQueue()}).catch(()=>ytGoSay('빼지 못했어요. 잠시 뒤 다시 해 주세요.'))}});
+  $('#ytQ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if('yqs' in d){YL.tab=d.yqs;YL.tag='';ytQueue()}else if('yqtag' in d){YL.tag=YL.tag===d.yqtag?'':d.yqtag;ytQueue()}else if('yqmore' in d){YL.more[d.yqmore]=true;ytQueue()}
     else if('yv' in d){YL.vid=d.yv;YL.delV=null;YL.full=false;ytShow(true);ytQueue()}
     else if('yqgo' in d||'yqno' in d){const id=d.yqgo||d.yqno,r={ts:Date.now(),at:nowTs(),...('yqno' in d?{hide:true}:{})};if(!S.db)return;b.disabled=true;S.db.doc('ytreq/'+id).set(r).then(()=>{YL.rq[id]=r;YL.qmsg='yqno' in d?'목록에서 뺐어요.':`분석을 확정했어요. ${ytCheck().when?ytCheck().when+'쯤 시작해요.':ytCheck().text}`;ytQueue()}).catch(()=>{YL.qmsg='저장하지 못했어요. 잠시 뒤 다시 해 주세요.';ytQueue()})}});
@@ -1151,7 +1219,7 @@ function ytDoc(v){const sh=opt('youtube').parts,on=k=>(!Array.isArray(sh)||!sh.l
     if('ytx' in d)YL.delV=d.ytx;else if('ytno' in d)YL.delV=null;
     else if('ytx2' in d){const id=d.ytx2;YL.delV=null;if(!S.db)return;Promise.all([S.db.doc('ytlive/'+id).delete(),S.db.doc('ytq/'+id).update({status:'ask',why:'분석을 지웠어요. 다시 확정하면 새로 분석해요.'})]).then(()=>{delete YL.doc[id];YL.vid=null;renderYT()}).catch(()=>{});return}else return;ytShow()});
   /* 새 버전이 올라와 화면이 새로 열려도 쓰던 채널 추가 내용은 남긴다 */
-  try{const hot=window.claude?.hot;hot?.snapshot?.(()=>({ytAdd:$('#ytAddBox').open?ytRead(f):null}));hot?.ready?.(d=>{const x=d?.ytAdd;if(!x)return;$('#ytSet').open=$('#ytAddBox').open=true;for(const k of ['channelUrl','watch','match','skip','liveStart','liveEnd','analyzeDelayMin'])if(typeof x[k]==='string')f.elements[k].value=x[k];for(const i of f.querySelectorAll('[name=liveDays]'))i.checked=(x.liveDays||[]).includes(i.value);ytWhen()})}catch(e){}}
+  try{const hot=window.claude?.hot;hot?.snapshot?.(()=>({ytAdd:$('#ytAddBox').open?ytRead(f):null}));hot?.ready?.(d=>{const x=d?.ytAdd;if(!x)return;$('#ytAddBox').open=true;for(const k of ['channelUrl','watch','match','skip','liveStart','liveEnd','analyzeDelayMin'])if(typeof x[k]==='string')f.elements[k].value=x[k];for(const i of f.querySelectorAll('[name=liveDays]'))i.checked=(x.liveDays||[]).includes(i.value);ytWhen()})}catch(e){}}
 
 /* ---------- 허브 ---------- */
 const HUB_LINKS=[
@@ -1211,14 +1279,55 @@ function renderJump(){const l=rdEls(),tb=S.settings?.homeTabs!==false,j=$('#jump
 $('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;if(S.settings?.homeTabs!==false){S.rd=b.dataset.jump;renderJump();$(`[data-jump="${CSS.escape(S.rd)}"]`)?.focus({preventScroll:true});return}
   rdEls().find(x=>x[1]===b.dataset.jump)?.[0].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 /* ---------- 내 종목 목록(홈 왼쪽) ---------- */
-const spk=(a,r)=>{if(!a||a.length<2)return'';const lo=Math.min(...a),k=Math.max(...a)-lo||1,y=v=>(21-(v-lo)/k*18).toFixed(1);return `<svg class="spk ${cls(r)}" viewBox="0 0 52 24" width="52" height="24" aria-hidden="true"><polyline points="${a.map((v,i)=>(i/(a.length-1)*48+1).toFixed(1)+','+y(v)).join(' ')}"/><circle cx="49" cy="${y(a.at(-1))}" r="2"/></svg>`};
+const spk=(a,r)=>{if(!a||a.length<2)return'';const lo=Math.min(...a),k=Math.max(...a)-lo||1,y=v=>(21-(v-lo)/k*18).toFixed(1);return `<svg class="spk ${cls(r)}" viewBox="0 0 52 24" width="52" height="24" aria-hidden="true" data-lh="${lo},${Math.max(...a)}"><polyline points="${a.map((v,i)=>(i/(a.length-1)*48+1).toFixed(1)+','+y(v)).join(' ')}"/><circle cx="49" cy="${y(a.at(-1))}" r="2"/></svg>`};
 const MNO=['움직임','상승률','시총'];
+/* 목표가·손절가 도달 표시와 공시 한 줄 풀이. 풀이는 공시 제목만 보고 종류를 쉬운 말로 바꾼 것이라 금액 같은 내용은 쓰지 않는다 */
+function reach(w,p){if(p==null||!w)return '';return w.target>0&&p>=w.target?'t':w.stop>0&&p<=w.stop?'s':''}
+const hitTag=k=>k==='t'?'<span class="hit" style="background:var(--up)">목표 도달</span>':k==='s'?'<span class="hit" style="background:var(--dn)">손절선</span>':'';
+const DCG=[
+  [/주주명부폐쇄|배당기준일|기준일 ?설정|배당락/,0,'배당이나 주주총회에 참여할 주주를 정하는 날짜 안내'],
+  [/가격제한폭/,0,'이 회사의 선물·옵션 가격이 크게 움직여 하루 변동 한도가 넓어짐'],
+  [/자율준수|본점소재지|대규모기업집단/,0,'회사 운영에 관한 정기 안내'],
+  [/공급계약.*해지|해지.*공급계약/,2,'맺었던 공급계약이 끝남'],[/공급계약/,2,'제품이나 공사를 공급하는 계약을 맺음'],
+  [/유상증자/,2,'새 주식을 팔아 돈을 마련하는 일. 주식 수가 늘어남'],[/무상증자/,2,'주주에게 새 주식을 나눠 줌'],[/감자/,2,'회사의 자본금을 줄임'],
+  [/전환사채.*취득/,1,'주식으로 바꿀 수 있는 빚(전환사채)을 회사가 되사들임'],[/(전환사채|신주인수권부사채|교환사채).*발행/,2,'주식으로 바꿀 수 있는 빚을 내어 돈을 마련함'],[/전환청구권/,2,'전환사채가 주식으로 바뀌어 주식 수가 늘어남'],
+  [/변경상장.*소각/,1,'주식을 없앤 뒤 줄어든 주식 수를 반영함'],[/소각/,2,'회사가 주식을 없애 주식 수가 줄어듦'],
+  [/자기주식.*신탁.*해지/,1,'자기 회사 주식을 사 달라고 맡긴 계약을 끝냄'],[/자기주식.*신탁/,2,'증권사에 맡겨 자기 회사 주식을 사기로 함'],[/자기주식.*처분/,2,'회사가 갖고 있던 자기 주식을 내놓음'],[/자기주식.*취득/,2,'회사가 자기 주식을 사들임'],
+  [/분할합병|합병/,2,'다른 회사와 합치는 일'],[/분할/,2,'회사를 둘 이상으로 나누는 일'],
+  [/타법인.*처분/,2,'갖고 있던 다른 회사 지분을 팖'],[/타법인.*(취득|양수)/,2,'다른 회사 지분을 사들임'],[/신규시설투자/,2,'공장이나 설비에 새로 투자함'],
+  [/조회공시.*답변|풍문/,2,'소문이나 보도에 대한 회사의 공식 답변'],[/조회공시/,2,'거래소가 소문이나 주가 움직임의 이유를 회사에 물음'],
+  [/거래정지|상장폐지|관리종목|불성실공시/,2,'거래소의 중요한 조치. 원문을 꼭 확인할 것'],[/횡령|배임|소송|중대재해|영업정지|회생/,2,'회사에 부담이 될 수 있는 일이 생김'],
+  [/잠정.*실적|매출액또는손익/,2,'회사가 실적 숫자를 발표함'],[/최대주주.*변경/,2,'가장 큰 주주가 바뀜'],[/대표이사.*변경/,1,'대표이사가 바뀜'],
+  [/현금.*배당|배당.*결정/,2,'주주에게 줄 배당을 정함'],[/기업가치 ?제고/,2,'주주 가치를 높이겠다는 회사의 계획'],[/장래사업/,1,'앞으로의 사업 계획을 알림'],
+  [/채무보증/,1,'다른 회사의 빚을 대신 보증함'],[/공매도.*과열/,1,'공매도가 갑자기 늘어 하루 동안 공매도가 막힘'],[/단기과열/,1,'짧은 기간에 많이 올라 거래 방식이 제한될 수 있음'],[/투자(주의|경고|위험)/,1,'거래소가 거래에 주의하라고 알림'],
+  [/추가상장/,1,'새로 늘어난 주식이 시장에 올라옴'],[/발행결과/,1,'새로 발행한 주식이나 채권의 결과'],[/주주총회/,1,'주주총회 관련 소식'],[/주요 ?경영사항/,1,'회사가 투자에 중요하다고 본 일을 알림. 내용은 원문에 있음'],
+  [/기업설명회/,1,'투자자에게 회사를 설명하는 자리를 엶'],[/실적공시 ?예고/,1,'실적을 발표할 날짜를 미리 알림'],[/감사보고서/,1,'회계사가 회사 장부를 검사한 결과'],
+  [/전환가액/,1,'전환사채나 전환주식을 보통 주식으로 바꿀 때의 가격이 달라짐'],[/교환청구권/,1,'교환사채를 가진 사람이 회사가 가진 주식으로 바꿔 감'],[/전환사채.*매도/,1,'회사가 되사 둔 전환사채를 다시 팖'],
+  [/금전대여/,1,'다른 곳에 돈을 빌려줌'],[/담보제공/,1,'다른 회사의 빚을 위해 재산을 담보로 맡김'],[/단기차입금/,1,'1년 안에 갚을 빚을 늘림'],
+  [/해외증권거래소/,1,'해외 거래소에 낸 공시를 국내에도 알림'],[/기타 ?경영사항|수시공시/,1,'회사가 알리는 그 밖의 소식. 내용은 원문에 있음'],[/기타 ?시장안내/,0,'거래소의 일반 안내']];
+function dcGist(title){const t=String(title||'').replace(/\s+/g,' '),b=t.match(/(?:주요|기타) ?경영사항 ?(?:\(자율공시\) ?)?\((.+)\)\s*$/),r=DCG.find(x=>x[0].test(t));
+  const pre=(/정정/.test(t)?'고친 공시. ':'')+(/\((종속회사|자회사)의/.test(t)?'자회사 소식. ':'');
+  if(b&&!/^(자율공시|종속회사|자회사)/.test(b[1]))return{lv:2,g:pre+b[1].trim()};
+  return r?{lv:r[1],g:pre+r[2]}:{lv:1,g:''}}
+function renderMineAlert(all){const o=opt('mine'),W=Object.fromEntries(S.watch.map(w=>[w.id,w])),nm=Object.fromEntries(all.map(x=>[x.c,x.n]));
+  const R=o.reach===false?[]:all.map(x=>({...x,k:reach(W[x.c],x.p)})).filter(x=>x.k);let D=[];
+  if(o.disc!==false){const n=Math.min(14,Math.max(1,+o.discDays||3)),d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-n);
+    for(const x of all)for(const d of S.deep?.[x.c]?.auto?.disclosures||[]){const q=new Date(String(d.d).slice(0,10)+'T00:00');if(!(q>=d0))continue;const g=dcGist(d.title);if(g.lv)D.push({c:x.c,...d,...g})}
+    D=D.filter((x,i)=>D.findIndex(y=>y.c===x.c&&y.title===x.title)===i).sort((a,b)=>b.lv-a.lv||(a.d<b.d?1:-1))}
+  const show=S.mnMore?D:D.slice(0,2);
+  $('#mnA').innerHTML=(R.length?`<div class="ma-h">내가 정한 가격에 닿음</div>`+R.map(x=>`<button type="button" class="ma-r" data-mn="${esc(x.c)}"><b>${esc(x.n)}</b>${hitTag(x.k)}<span class="num">${x.k==='t'?'목표':'손절'} ${nf(W[x.c][x.k==='t'?'target':'stop'],x.dp)} · 지금 ${nf(x.p,x.dp)}</span></button>`).join(''):'')
+    +(D.length?`<div class="ma-h">새 공시 <span class="num">${D.length}</span>건</div><div class="ma-d">`+show.map(x=>{const t=`<b>${esc(nm[x.c])}</b> <time class="num">${esc(String(x.d).slice(5,10).replace('-','/'))}</time><span>${esc(x.g||x.title)}</span>`;return okUrl(x.url)?`<a class="ma-r" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.title)}">${t}</a>`:`<div class="ma-r">${t}</div>`}).join('')+'</div>'
+      +(D.length>2?`<button type="button" class="ma-m" id="mnMore" aria-expanded="${!!S.mnMore}">${S.mnMore?'접기':`${D.length-2}건 더 보기`}</button>`:''):'');
+  $('#mnA').hidden=!(R.length||D.length)}
+$('#mnA').addEventListener('click',e=>{if(e.target.closest('#mnMore')){S.mnMore=!S.mnMore;renderMine();$('#mnMore')?.focus();return}
+  const b=e.target.closest('[data-mn]');if(b)$('#mnL').querySelector(`[data-mn="${CSS.escape(b.dataset.mn)}"]`)?.click()});
 function renderMine(){const o=opt('mine'),so=MNO.includes(S.mnO)?S.mnO:MNO.includes(o.sort)?o.sort:MNO[0],fo=fdOf(S.mnF);if(!fo)S.mnF='';
   const all=S.watch.map(w=>{const q=fdQuote(w.id);return{c:w.id,n:dName(w.id),...q}}),L=all.filter(x=>!fo||fo.items?.includes(x.c)).sort((a,b)=>so==='시총'?(b.cap||0)-(a.cap||0):so==='상승률'?(b.r??-99)-(a.r??-99):Math.abs(b.r??0)-Math.abs(a.r??0));
   $('#mnN').innerHTML=all.length?`<b class="up">${all.filter(x=>x.r>0).length} 상승</b> <b class="dn">${all.filter(x=>x.r<0).length} 하락</b>`:'';
   $('#mnF').hidden=!FD.list.length;$('#mnF').innerHTML=`<option value="">모든 폴더 (${all.length})</option>`+FD.list.map(f=>`<option value="${esc(f.id)}"${f.id===S.mnF?' selected':''}>${esc(f.name)} (${fdItems(f).length})</option>`).join('');
   for(const b of $('#mnO').children)b.setAttribute('aria-pressed',b.dataset.o===so);
-  $('#mnL').innerHTML=L.map(x=>{const g=o.spark===false?'':spk(S.charts[x.c]?.c?.slice(-20).map(b=>b.c),x.r);return `<button type="button" class="rw" data-mn="${esc(x.c)}"><span${g?'':' class="nospk"'}><b>${esc(x.n)}</b><small class="num">${esc(x.c)}</small></span>${g}<span class="e"><b class="num">${x.p==null?'–':nf(x.p,x.dp)}</b><span class="num ${cls(x.r)}">${fdPct(x.r)}</span></span></button>`}).join('')||`<p class="empty" style="padding-inline:16px">${S.watch.length?'이 폴더에는 종목이 없어요.':'종목 화면에서 별표를 누르면 여기에 모여요.'}</p>`;
+  $('#mnL').innerHTML=L.map(x=>{const g=o.spark===false?'':spk(S.charts[x.c]?.c?.slice(-20).map(b=>b.c),x.r);return `<button type="button" class="rw" data-mn="${esc(x.c)}"><span${g?'':' class="nospk"'}><b>${esc(x.n)}</b><small class="num">${esc(x.c)}</small>${o.reach===false?'':hitTag(reach(S.watch.find(w=>w.id===x.c),x.p))}</span>${g}<span class="e"><b class="num">${x.p==null?'–':nf(x.p,x.dp)}</b><span class="num ${cls(x.r)}">${fdPct(x.r)}</span></span></button>`}).join('')||`<p class="empty" style="padding-inline:16px">${S.watch.length?'이 폴더에는 종목이 없어요.':'종목 화면에서 별표를 누르면 여기에 모여요.'}</p>`;
+  renderMineAlert(all);
   $('.rall').textContent=`내 종목 ${all.length}개 모두 보기`}
 $('#mnO').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){S.mnO=b.dataset.o;renderMine()}});
 $('#mnF').addEventListener('change',e=>{S.mnF=e.target.value;renderMine()});
@@ -1382,7 +1491,7 @@ for(const p of [$('#picks'),$('#picks2')])p.addEventListener('click',e=>{const b
 $('#mas').addEventListener('change',e=>{const i=e.target.closest('[data-ma]');if(i){S.ma[i.dataset.ma]=i.checked;drawChart()}});
 $('#osc').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;S.osc=b.dataset.o;for(const x of $('#osc').children)x.setAttribute('aria-pressed',x===b);drawOsc()});
 $('#range').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;S.n=+b.dataset.n;for(const x of $('#range').children)x.setAttribute('aria-pressed',x===b);drawChart()});
-$('#ytSec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){S.ytS=b.dataset.s;renderYT()}});
+for(const n of ['#ytSec','#ytAlgo'])$(n).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){S.ytS=b.dataset.s==='algo'?YL.algo||[...$('#ytAlgo').children].find(x=>!x.hidden)?.dataset.s:b.dataset.s;if(b.dataset.s==='algo'&&S.ytS==='live')S.ytS='learn';renderYT()}});
 $('#hubTier').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.hubT=b.dataset.t;for(const x of $('#hubTier').children)x.setAttribute('aria-pressed',x===b);renderHub()});
 $('#hubMore').addEventListener('click',()=>{S.hubAll=true;renderHub()});
 $('#hubCat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.hubC=b.dataset.c;renderHub()}});
@@ -1397,7 +1506,7 @@ $('#stkFold').addEventListener('change',e=>{S.stkF=e.target.value;renderStocks()
 $('#stkMkt').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.stkM=b.dataset.m;for(const x of $('#stkMkt').children)x.setAttribute('aria-pressed',x===b);renderStocks()});
 $('#stkMore').addEventListener('click',()=>{S.stkN=(S.stkN||S.stkBase||100)+50;renderStocks()});
 $('#watchBody').addEventListener('change',e=>{const i=e.target.closest('[data-w]');if(!i)return;const w=S.watch.find(x=>x.id===i.dataset.w);if(!w)return;
-  const f=i.dataset.f,v=f==='memo'?i.value:(i.value.trim()===''?null:+i.value.replace(/,/g,''));w[f]=v;renderWatchTable();S.db?.doc('watch/'+w.id).update({[f]:v}).catch(()=>{})});
+  const f=i.dataset.f,v=f==='memo'?i.value:(i.value.trim()===''?null:+i.value.replace(/,/g,''));w[f]=v;renderWatchTable();renderMine();S.db?.doc('watch/'+w.id).update({[f]:v}).catch(()=>{})});
 $('#jDate').value=today();
 $('#jForm').addEventListener('submit',e=>{e.preventDefault();const r={id:'j'+Date.now(),ts:Date.now(),date:$('#jDate').value,name:$('#jName').value.trim(),side:$('#jSide').value,price:+$('#jPrice').value,qty:+$('#jQty').value,why:$('#jWhy').value.trim()};
   if(!r.name)return;S.journal.push(r);renderJournal();
@@ -1774,7 +1883,7 @@ function deepMount(el,k){
   h+=`<div class="dsec"><h3>투자자별 수급</h3><div class="dflow"><p class="empty">불러오는 중…</p></div></div>`;
   if(A){h+=`<div class="dsec"><h3>실적 <span class="note">네이버 증권 재무 요약 · 추정은 컨센서스</span></h3><div class="seg" style="margin-bottom:8px"><button data-dfp="quarter" aria-pressed="${DK.fp==='quarter'}">분기</button><button data-dfp="annual" aria-pressed="${DK.fp==='annual'}">연간</button></div>${dFin(A.finance)}</div>${A.peers?.length?dPeers(A.peers):''}${G('doc')}
     <div class="dsec two"><div><h3>증권사 리포트</h3>${dList(A.reports,6,r=>`<li><time class="num">${esc((r.d||'').replace(/^(\d{4})(\d\d)(\d\d)$/,'$2/$3'))}</time>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}<span class="note">${esc(r.broker||'')}</span></li>`)}
-      <h3 style="margin-top:18px">공시</h3>${dList(A.disclosures,8,r=>`<li><time class="num">${esc((r.d||'').slice(5))}</time>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</li>`)}</div>
+      <h3 style="margin-top:18px">공시</h3>${dList(A.disclosures,8,r=>`<li><time class="num">${esc((r.d||'').slice(5))}</time>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}${dcGist(r.title).g?`<div class="note">${esc(dcGist(r.title).g)}</div>`:''}</li>`)}</div>
       <div><h3>관련 뉴스</h3>${dList(A.news,10,r=>`<li><time class="num">${esc((r.d||'').slice(5))}</time>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}<span class="note">${esc(r.src||'')}</span></li>`)}</div></div>
     <div class="srcs" style="margin-top:14px">출처 ${(A.src||[]).map(src).join(' · ')}</div>`}
   el.innerHTML=h+(A?'':G('doc')+'<p class="empty">아직 모은 자료가 없어요.</p>')+'</div>';
@@ -1785,11 +1894,12 @@ function dClean(v){const T=s=>typeof s==='string'?s.trim().slice(0,600):'',S1=s=
     if(x&&T(x.text)&&s.length)sc[k]={title:T(x.title)||{bull:'낙관',base:'기본',bear:'비관'}[k],text:T(x.text),watch:(Array.isArray(x.watch)?x.watch:[]).map(T).filter(Boolean).slice(0,5),src:s.slice(0,5)}}
   return {headline:T(v?.headline),trend:L(v?.trend,10),upcoming:L(v?.upcoming,6),risks:L(v?.risks,6),scenarios:sc,checklist:(Array.isArray(v?.checklist)?v.checklist:[]).map(T).filter(Boolean).slice(0,6)}}
 async function dRun(k){const stat=m=>{DK.stat[k]=m;for(const e of document.querySelectorAll('[data-dstat]'))if(e.dataset.dstat===k)e.textContent=m};
+  if(DK.busy[k])return;DK.busy[k]=true;DK.stat[k]='딥서치를 준비하고 있어요.';renderDeep();const off=m=>{DK.busy[k]=false;DK.stat[k]=m;renderDeep()};
   const sample=await window.claude?.use?.('sample').catch(()=>null);
-  if(!sample){stat('이 화면에서는 딥서치를 실행할 수 없어요. Claude에게 "'+dName(k)+' 딥서치 해줘"라고 요청하세요.');return}
+  if(!sample){off('이 화면에서는 딥서치를 실행할 수 없어요. Claude에게 "'+dName(k)+' 딥서치 해줘"라고 요청하세요.');return}
   const lim=await sample.limits().catch(()=>null);
-  if(!lim?.webSearch){stat('웹 검색을 쓸 수 없어 실행하지 않았어요(출처 없는 분석 방지). Claude에게 "'+dName(k)+' 딥서치 해줘"라고 요청하세요.');return}
-  DK.busy[k]=true;DK.stat[k]='웹 검색으로 기사·공시·리포트를 찾는 중이에요. 1~3분 걸릴 수 있어요.';renderDeep();
+  if(!lim?.webSearch){off('웹 검색을 쓸 수 없어 실행하지 않았어요(출처 없는 분석 방지). Claude에게 "'+dName(k)+' 딥서치 해줘"라고 요청하세요.');return}
+  DK.stat[k]='웹 검색으로 기사·공시·리포트를 찾는 중이에요. 1~3분 걸릴 수 있어요.';renderDeep();
   const st=stockOf(k),A=S.deep?.[k]?.auto,now=new Date(),ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
   const ctx=[st?`현재가 ${st.p}원, 전일 대비 ${st.d}원(${st.r}%), 확정 종가 ${st.pc??'미수집'}원(${st.pcd||''}), 가격 기준 ${S.stocks?.asof||''}`:'',
     A?.consensus?`네이버 증권 컨센서스: 목표가 평균 ${A.consensus.target}원, 투자의견 평균 ${A.consensus.opinion}/5 (${A.consensus.date})`:'',
@@ -2027,7 +2137,7 @@ const applyCharts=c=>{if(!c||!Object.keys(c).length)return;const o={};for(const 
 /* 편집기 안에서 미리 보는 상태: on이면 저장 전 값이 화면에 먼저 보인다(보드 저장소에는 쓰지 않음) */
 const CFGK={},canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
 const ED={on:false,mode:null,edit:false,sel:[],tab:null,k:{}};
-function applySettings(){const g=S.settings||{};let o=null;
+function applySettings(){const g=S.settings||{};document.documentElement.classList.toggle('nocross',g.cross===false);let o=null;window.MyPage?.apply(g);
   try{if(localStorage.getItem('board-theme-v')!=='2'){localStorage.removeItem('board-theme');localStorage.setItem('board-theme-v','2')}o=localStorage.getItem('board-theme')}catch(e){}
   let t=THEMES.includes(g.theme)?g.theme:'light';if(g.allowThemeToggle!==false&&THEMES.includes(o))t=o;if(THEMES.includes(ED.mode))t=ED.mode;document.documentElement.dataset.theme=t;
   const sel=$('#themeSel');sel.hidden=g.allowThemeToggle===false;sel.value=t;
@@ -2050,7 +2160,7 @@ Promise.all(['data/market.json','data/charts.json','data/stocks.json','data/rese
   const yc=(q,fn)=>q.onSnapshot(r=>{if(r.metadata?.fromCache&&!r.docs.length)return;fn(r.docs);renderYT();YL.emit?.()},()=>{ytSay('유튜브 채널 정보를 불러오지 못했어요. 화면을 다시 열어 주세요.')});
   yc(db.collection('ytch'),d=>{YL.ready=true;YL.ch=d.map(s=>({...s.data(),id:s.id})).filter(c=>c.channelUrl).sort((a,b)=>(+a.created||0)-(+b.created||0))});
   yc(db.collection('ytstate'),d=>{YL.st=Object.fromEntries(d.map(s=>[s.id,s.data()]))});yc(db.collection('ytreq'),d=>{YL.rq=Object.fromEntries(d.map(s=>[s.id,s.data()]))});
-  yc(db.collection('ytq').orderBy('ts','desc').limit(400),d=>{const old=new Map(YL.q.map(x=>[x.vid,x.doneAt]));YL.q=d.map(s=>({...s.data(),vid:s.id}));for(const x of YL.q)if(old.has(x.vid)&&old.get(x.vid)!==x.doneAt)delete YL.doc[x.vid]});setInterval(()=>{if(YL.ch.length)renderYTCh()},6e4);
+  yc(db.collection('ytq').orderBy('ts','desc').limit(400),d=>{YL.qok=true;const old=new Map(YL.q.map(x=>[x.vid,x.doneAt]));YL.q=d.map(s=>({...s.data(),vid:s.id}));for(const x of YL.q)if(old.has(x.vid)&&old.get(x.vid)!==x.doneAt)delete YL.doc[x.vid]});setInterval(()=>{if(YL.ch.length)renderYTCh();ytThumbs()},6e4);
   coll('watch',docs=>{if(!docs.length)return;S.dbWatch=true;S.watch=docs.map(s=>({id:s.id,...s.data()}));if(S.stocks)renderStocks()});
   coll('folders',docs=>{FD.list=docs.map(s=>({id:s.id,...s.data()})).filter(f=>f.name);fdSortList();if(S.stkM==='*')renderStocks()});
   coll('folderctx',docs=>{FD.ctx=Object.fromEntries(docs.map(s=>[s.id,s.data()]))});
@@ -2064,7 +2174,7 @@ Promise.all(['data/market.json','data/charts.json','data/stocks.json','data/rese
   const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),seen=new Set();
   const emit=m=>{try{em.emit?.(m)}catch(e){}};
   YL.emit=()=>{if(YL.ready)emit({type:'yt',channels:ytList(),stat:Object.fromEntries(YL.ch.map(c=>[c.id,ytStat(c)])),task:ytCheck().text})};
-  const ready=async()=>emit({type:'ready',canApply:!!(await dbP),live:2});
+  const ready=async()=>emit({type:'ready',canApply:!!(await dbP),live:2,tpl:window.BoardTpl?.now,tpls:window.BoardTpl?.list});
   const plain=v=>{const t=JSON.stringify(v);if(t.length>800000)throw new Error('big');return JSON.parse(t)};
   /* 편집기에서 고치는 즉시: 저장하지 않고 화면만 바꾼다. 바뀐 부분만 다시 그린다 */
   const optKey=L=>JSON.stringify(Object.entries(L||{}).map(([k,s])=>[k,s?.on,s?.tab,s?.kind,s?.options,s?.removed])),edEls=id=>[...document.querySelectorAll(`[data-sec="${CSS.escape(id)}"],[data-prim="${CSS.escape(id)}"]`)];
@@ -2090,6 +2200,7 @@ Promise.all(['data/market.json','data/charts.json','data/stocks.json','data/rese
   addEventListener('hashchange',()=>{if(!ED.on)return;const t=viewOf(location.hash.slice(1));if(t!==ED.tab){ED.tab=t;emit({type:'tab',tab:t})}});
   async function onIn(m){if(!isObj(m))return;
     if(m.type==='hello'){ready();YL.emit();return}
+    if(m.type==='tpl'&&m.from==='board-editor'){if(Math.abs(Date.now()-Number(m.ts))<15000)window.BoardTpl?.set(String(m.id));return}
     if(m.type==='preview'&&m.from==='board-editor')return edPreview(m);
     if(m.type!=='apply'||m.from!=='board-editor')return;
     const ts=Number(m.ts);if(!Number.isFinite(ts)||seen.has(ts))return;seen.add(ts);

@@ -73,7 +73,9 @@
   const nice = (lo, hi, n = 4) => { const s = (hi - lo) / n, m = 10 ** Math.floor(Math.log10(s)), q = [1, 2, 2.5, 5, 10].find(x => x * m >= s) * m, r = []; for (let v = Math.ceil(lo / q) * q; v <= hi; v += q) r.push(v); return r; };
   const short = v => v >= 1e6 ? (v / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) + '만' : v.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
   /* s: {B:{dates,o,h,l,c,v}, last 보이는 마지막 봉, n 보이는 봉 수, cut 기준 봉, fut 빈칸 수, ma[], bb, sub, lines[{p,t,c}], ev[{i,n,dir}], pts[{i,p,t}], poly[[i,p]..], ticks[{i,t}], log} */
+  const usd = v => v == null || !isFinite(v) ? '-' : v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), money = (v, cur) => cur === 'USD' ? usd(v) + (usd(v) === '-' ? '' : '달러') : won(v);
   function candle(el, s) {
+    const sh = v => s.cur === 'USD' ? usd(v) : short(v);
     const B = s.B, last = Math.min(s.last ?? B.c.length - 1, B.c.length - 1), i0 = Math.max(0, last - s.n + 1), W = Math.max(280, el.clientWidth), R = 62, T = 24, PH = s.h || (W < 560 ? 260 : 330), VH = 54, SH = s.sub ? 78 : 0, slots = last - i0 + 1 + (s.fut || 0), bw = (W - R) / slots, x = i => (i - i0 + .5) * bw;
     const H = T + PH + 10 + VH + (SH ? SH + 14 : 0) + 22; let lo = Infinity, hi = -Infinity;
     for (let i = i0; i <= last; i++) { lo = Math.min(lo, B.l[i]); hi = Math.max(hi, B.h[i]); }
@@ -90,8 +92,8 @@
       if (B.v) { const q = `M${(X - cw / 2).toFixed(1)} ${v0}h${cw.toFixed(1)}v-${((B.v[i] || 0) / vm * VH).toFixed(1)}h-${cw.toFixed(1)}z`; g ? uv += q : dv += q; }
     }
     let g = ''; const ty = lg ? [...Array(5)].map((_, k) => Math.exp(a + (b - a) * (k + .5) / 5)) : nice(lo, hi, 5);
-    for (const v of ty) g += `<path d="M0 ${y(v).toFixed(1)}H${W - R}" stroke="var(--line)"/><text x="${W - R + 6}" y="${(y(v) + 4).toFixed(1)}">${short(v)}</text>`;
-    let px = -99; for (let i = i0; i <= last; i++) { const m = String(B.dates[i]).slice(0, 6), pm = i > i0 ? String(B.dates[i - 1]).slice(0, 6) : m, yr = m.slice(0, 4) !== pm.slice(0, 4), many = slots > 900 && !s.mon; if (m !== pm && (yr || !(many || s.mon)) && x(i) - px > (yr ? 34 : 46)) { px = x(i); g += `<path d="M${px.toFixed(1)} ${T}V${v0}" stroke="var(--line)" stroke-dasharray="${yr ? '' : '2 4'}"/><text x="${px.toFixed(1)}" y="${H - 5}" text-anchor="middle">${yr ? m.slice(0, 4) + '년' : +m.slice(4) + '월'}</text>`; } }
+    for (const v of ty) g += `<path d="M0 ${y(v).toFixed(1)}H${W - R}" stroke="var(--line)"/><text x="${W - R + 6}" y="${(y(v) + 4).toFixed(1)}">${sh(v)}</text>`;
+    let px = -99; for (let i = i0; i <= last; i++) { const m = String(B.dates[i]).slice(0, 6), pm = i > i0 ? String(B.dates[i - 1]).slice(0, 6) : m, yr = m.slice(0, 4) !== pm.slice(0, 4), many = slots > 900 && !s.mon; if (m !== pm && (yr || !(many || s.mon)) && x(i) - px > (yr ? 34 : 46)) { px = x(i); g += `<path d="M${px.toFixed(1)} ${T}V${v0}" stroke="var(--line)" stroke-dasharray="${yr ? '' : '2 4'}"/><text x="${Math.max(px, yr ? 19 : 14).toFixed(1)}" y="${H - 5}" text-anchor="middle">${yr ? m.slice(0, 4) + '년' : +m.slice(4) + '월'}</text>`; } }
     if (s.cut != null) { const X = x(s.cut) + bw / 2; if (last > s.cut || s.fut) g += `<rect x="${X.toFixed(1)}" y="${T}" width="${Math.max(0, W - R - X).toFixed(1)}" height="${v0 - T}" fill="var(--soft)" opacity=".75"/>`; g += `<path d="M${X.toFixed(1)} ${T - 6}V${v0}" stroke="var(--ink)" stroke-width="1.5"/><text x="${(X - 5).toFixed(1)}" y="${T - 10}" text-anchor="end" style="fill:var(--ink)">어제까지</text>`; }
     let pz = s.cut != null ? x(s.cut) - 8 : -99; for (const k of s.ticks || []) { const X = x(k.i); if (X > W - R) continue; g += `<path d="M${X.toFixed(1)} ${T}V${v0}" stroke="var(--mut)" stroke-dasharray="3 4" opacity=".7"/>`; if (X - pz > 34) { g += `<text x="${X.toFixed(1)}" y="${T - 10}" text-anchor="middle">${esc(k.t)}</text>`; pz = X; } }
     g += `<path d="${uw}" stroke="var(--up)"/><path d="${dw}" stroke="var(--dn)"/><path d="${up}" fill="var(--up)"/><path d="${dn}" fill="var(--dn)"/><path d="${uv}" fill="var(--up)" opacity=".45"/><path d="${dv}" fill="var(--dn)" opacity=".45"/>`;
@@ -110,7 +112,7 @@
     const sv = $('svg', el), tip = $('.sm-tip', el), cx = $('.cx', el), mv = e => {
       const q = sv.getBoundingClientRect(), i = i0 + Math.floor((e.clientX - q.left) / q.width * W / bw); if (i < i0 || i > last) { tip.hidden = true; cx.setAttribute('d', ''); return; }
       const X = x(i), ch = i ? (B.c[i] / B.c[i - 1] - 1) * 100 : 0; cx.setAttribute('d', `M${X} ${T}V${v0}`); tip.hidden = false; tip.style.left = X < W / 2 ? 'auto' : '4px'; tip.style.right = X < W / 2 ? R + 'px' : 'auto';
-      tip.innerHTML = `<b>${ymd(B.dates[i])}</b> ${pcs(ch)}<br>시작 ${short(B.o[i])} · 높음 ${short(B.h[i])}<br>낮음 ${short(B.l[i])} · 끝 <b>${short(B.c[i])}</b>${B.v ? `<br>거래량 ${short(B.v[i] || 0)}주` : ''}`;
+      tip.innerHTML = `<b>${ymd(B.dates[i])}</b> ${pcs(ch)}<br>시작 ${sh(B.o[i])} · 높음 ${sh(B.h[i])}<br>낮음 ${sh(B.l[i])} · 끝 <b>${sh(B.c[i])}</b>${B.v ? `<br>거래량 ${short(B.v[i] || 0)}주` : ''}`;
     };
     sv.onpointermove = mv; sv.onpointerdown = mv; sv.onpointerleave = () => { tip.hidden = true; cx.setAttribute('d', ''); };
   }
@@ -157,7 +159,7 @@
     root = el; ctx = c;
     booted ??= (async () => {
       root.innerHTML = '<div class="card"><p class="sm-mut">모의투자를 여는 중이에요.</p></div>';
-      await load('sim-core.js'); await load('sim-view.js'); await Promise.all(['sim-quiz.js', 'sim-flow.js', 'sim-trade.js', 'sim-learn.js'].map(load)); root.innerHTML = '';
+      await load('sim-core.js'); await load('sim-view.js'); await load('sim-hist.js'); await load('sim-order.js'); await load('sim-coach.js'); await Promise.all(['sim-quiz.js', 'sim-flow.js', 'sim-trade.js', 'sim-learn.js'].map(load)); root.innerHTML = '';
       root.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && root.contains(b) && !b.disabled) act[b.dataset.act]?.(b.dataset.v, b, e); });
       Store.start();
     })();
@@ -165,6 +167,6 @@
     if (pend) { const p = pend; pend = null; go('trade', p); } else if (!$('.sm', root)) go(cur);
   }
   let pend = null;
-  window.SimUI = { caseOf: id => json(`data/case_p/${Math.ceil(+id / 10)}.json`).then(j => j[id]), $, $$, esc, won, nf, pc, pcs, cls, ymd, kd, md, link, srcs, seg, term, ls, json, Store, toast, sma, rsi, macd, sdv, signals, weekly, candle, lines, bars, heat, V, act, go, short, get ctx() { return ctx; }, get root() { return root; } };
+  window.SimUI = { caseOf: id => json(`data/case_p/${Math.ceil(+id / 10)}.json`).then(j => j[id]), $, $$, esc, won, money, nf, pc, pcs, cls, ymd, kd, md, link, srcs, seg, term, ls, json, Store, toast, sma, rsi, macd, sdv, signals, weekly, candle, lines, bars, heat, V, act, go, short, get ctx() { return ctx; }, get root() { return root; } };
   window.Sim = { open, summary: async () => V.trade?.summary?.() ?? null, trade: code => { pend = code; if (booted && root?.offsetParent) { pend = null; go('trade', code); } } };
 })();
