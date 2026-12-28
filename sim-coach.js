@@ -6,7 +6,7 @@
 
   // 되짚을 거래 하나를 글로 정리한다. AI는 이 글만 본다
   function source(o, g, trades, bars) {
-    const f = o.fill, p = o.plan, L = [`종목: ${o.n} (${o.m || ''})`, `${o.side === 'B' ? '산' : '판'} 날: ${f.d}, 주문 방식: ${HOW[o.type]}, 체결 가격 ${W(f.p)}, 수량 ${f.q}주, 금액 ${W(f.amt)}, 수수료와 세금 ${W(f.fee + (f.tax || 0))}`];
+    const f = o.fill, p = o.plan, L = [`종목: ${o.n} (${o.m || ''})`, `${o.side === 'B' ? '산' : '판'} 날: ${f.d}, 주문 방식: ${HOW[o.type]}, 체결 가격 ${W(f.p)}, 수량 ${+f.q.toFixed(2)}주, 금액 ${W(f.amt)}, 수수료와 세금 ${W(f.fee + (f.tax || 0))}`];
     if (o.why) L.push(`내가 적은 이유: ${o.why}`);
     if (p) L.push(`살 때 고른 근거: ${(p.w || []).join(', ') || '없음'}. ${p.n || 5}거래일 뒤 예상: ${DIR[p.x]}. ${p.sp ? `손절 계획: ${p.sp}% 내리면 팔기` : '손절 계획 없음'}`);
     if (g?.r != null) L.push(`채점: ${g.day} 종가까지 ${P(g.r)} (${DIR[g.dir]}). ${g.state === 'done' ? (g.ok ? '예상이 맞음' : '예상이 틀림') : `아직 ${g.left}거래일 남음`}${g.stop ? '. ' + STOP[g.stop] : ''}`);

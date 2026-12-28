@@ -136,3 +136,5 @@
 .sm-task{display:flex;align-items:center;gap:14px;padding:12px 0}.sm-task>div{flex:1;min-width:0}.sm-task p{margin:4px 0 0}.sm-task .btn{flex:none}
 .sm-ck{display:flex;align-items:center;gap:10px}.sm-ck input{flex:none;width:20px;height:20px}
 @media(max-width:860px){.sm-ck{min-height:44px}.sm-t[data-act=setup],.sm-t[data-act=sell]{min-height:44px;min-width:44px}.sm-lad button{min-height:44px}.sm-ord{grid-template-columns:minmax(0,1fr)}}
+.sm-wr{display:none}
+@media(max-width:860px){.sm-heat .sm-wy{display:none}.sm-heat .sm-wr{display:table-row}.sm-heat .sm-wr td:first-child{position:static;max-width:none;white-space:normal;padding:0 0 10px;box-shadow:none;overflow:visible}.sm-wr div{position:sticky;left:0;width:calc(100vw - 72px);line-height:1.55;color:var(--ink2,inherit)}}

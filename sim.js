@@ -3,7 +3,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const won = x => x == null || !isFinite(x) ? '-' : Math.round(x).toLocaleString('ko-KR') + '원', nf = x => Math.round(x).toLocaleString('ko-KR');
+  const neg = t => t.replace(/^-(?=\d)/, '−'), nf = x => neg((Math.round(x) || 0).toLocaleString('ko-KR')), won = x => x == null || !isFinite(x) ? '-' : nf(x) + '원'; // 음수 기호는 −, 값이 없으면 -
   const pc = (x, n = 1) => x == null || !isFinite(x) ? '-' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(n) + '%';
   const cls = x => x > 0 ? 'up' : x < 0 ? 'dn' : 'fl', pcs = (x, n) => `<span class="num ${cls(x)}">${pc(x, n)}</span>`;
   const ymd = x => { x = String(x).replace(/-/g, ''); return `${x.slice(0, 4)}.${x.slice(4, 6)}.${x.slice(6, 8)}`; };
@@ -71,9 +71,9 @@
   /* ---------- 차트 ---------- */
   const MC = { 5: '--ma5', 20: '--ma20', 60: '--ma60', 120: '--ma120', 12: '--ma5', 26: '--ma20' };
   const nice = (lo, hi, n = 4) => { const s = (hi - lo) / n, m = 10 ** Math.floor(Math.log10(s)), q = [1, 2, 2.5, 5, 10].find(x => x * m >= s) * m, r = []; for (let v = Math.ceil(lo / q) * q; v <= hi; v += q) r.push(v); return r; };
-  const short = v => v >= 1e6 ? (v / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) + '만' : v.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
+  const short = v => Math.abs(v) >= 1e6 ? nf(v / 1e4) + '만' : nf(v);
   /* s: {B:{dates,o,h,l,c,v}, last 보이는 마지막 봉, n 보이는 봉 수, cut 기준 봉, fut 빈칸 수, ma[], bb, sub, lines[{p,t,c}], ev[{i,n,dir}], pts[{i,p,t}], poly[[i,p]..], ticks[{i,t}], log} */
-  const usd = v => v == null || !isFinite(v) ? '-' : v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), money = (v, cur) => cur === 'USD' ? usd(v) + (usd(v) === '-' ? '' : '달러') : won(v);
+  const usd = v => v == null || !isFinite(v) ? '-' : neg(v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })), money = (v, cur) => cur === 'USD' ? usd(v) + (usd(v) === '-' ? '' : '달러') : won(v);
   function candle(el, s) {
     const sh = v => s.cur === 'USD' ? usd(v) : short(v);
     const B = s.B, last = Math.min(s.last ?? B.c.length - 1, B.c.length - 1), i0 = Math.max(0, last - s.n + 1), W = Math.max(280, el.clientWidth), R = 62, T = 24, PH = s.h || (W < 560 ? 260 : 330), VH = 54, SH = s.sub ? 78 : 0, slots = last - i0 + 1 + (s.fut || 0), bw = (W - R) / slots, x = i => (i - i0 + .5) * bw;
@@ -101,7 +101,12 @@
     for (const [n, v] of mas) g += `<path d="${path(v)}" fill="none" stroke="var(${MC[n] || '--ma5'})" stroke-width="1.8"/>`;
     if (s.poly?.length) g += `<path d="M${s.poly.map(([i, p]) => x(i).toFixed(1) + ' ' + y(p).toFixed(1)).join('L')}" fill="none" stroke="var(--pat)" stroke-width="2" opacity=".8"/>`;
     for (const p of s.pts || []) if (p.i >= i0 && p.i <= last) { const top = p.p >= B.c[Math.max(0, p.i - 3)], Y = y(p.p) + (top ? -14 : 22); g += `<circle cx="${x(p.i).toFixed(1)}" cy="${y(p.p).toFixed(1)}" r="4" fill="var(--card)" stroke="var(--pat)" stroke-width="2"/><text x="${x(p.i).toFixed(1)}" y="${Y.toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">${esc(p.t)}</text>`; }
-    for (const L of s.lines || []) if (L.p >= lo && L.p <= hi) g += `<path d="M${(L.from != null ? x(L.from) : 0).toFixed(1)} ${y(L.p).toFixed(1)}H${W - R}" stroke="${L.c || 'var(--ink)'}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W - R - 4}" y="${(y(L.p) - 5).toFixed(1)}" text-anchor="end" style="fill:var(--ink);font-weight:600">${esc(L.t)}</text>`;
+    // 가로선 이름: 선 위에 적되, 바로 위 이름과 겹치면 자기 선 아래로 내려 띄운다
+    const LN = (s.lines || []).filter(L => L.p >= lo && L.p <= hi).map(L => ({ L, y: y(L.p) })).sort((p, q) => p.y - q.y), LB = T + PH - 4; let ly = -99;
+    for (const q of LN) { q.t = Math.max(T + 10, q.y - 5); if (q.t < ly + 17) q.t = Math.max(ly + 17, q.y + 15); ly = q.t; }
+    ly = LB + 17; for (const q of [...LN].reverse()) { q.t = Math.min(q.t, ly - 17); ly = q.t; }
+    for (const { L, y: Y } of LN) g += `<path d="M${(L.from != null ? x(L.from) : 0).toFixed(1)} ${Y.toFixed(1)}H${W - R}" stroke="${L.c || 'var(--ink)'}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    for (const { L, t } of LN) g += `<text x="${W - R - 4}" y="${t.toFixed(1)}" text-anchor="end" style="fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">${esc(L.t)}</text>`;
     for (const e of s.ev || []) if (e.i >= i0 && e.i <= last) { const X = x(e.i), dnw = e.dir === 'dn', Y = dnw ? Math.min(T + PH - 12, y(B.l[e.i]) + 20) : Math.max(T + 12, y(B.h[e.i]) - 20), col = e.dir === 'buy' || e.dir === 'sell' ? 'var(--ink)' : dnw ? 'var(--dn)' : e.dir === 'up' ? 'var(--up)' : 'var(--mut)'; g += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="11" fill="${col}" stroke="var(--card)" stroke-width="2"/><text x="${X.toFixed(1)}" y="${(Y + 4).toFixed(1)}" text-anchor="middle" style="fill:var(--card);font-weight:700">${esc(e.n)}</text>`; }
     if (SH) {
       const s0 = v0 + 14, k = s.sub === 'rsi' ? { v: [rsi(B.c)], lo: 0, hi: 100, g: [30, 70], n: '상대강도지수' } : (() => { const M = macd(B.c); let q = 1; for (let i = i0; i <= last; i++) q = Math.max(q, Math.abs(M.m[i]), Math.abs(M.s[i])); return { v: [M.m, M.s], lo: -q, hi: q, g: [0], n: '이동평균 수렴확산' }; })(), yy = v => s0 + SH - (v - k.lo) / (k.hi - k.lo) * SH;
@@ -123,7 +128,9 @@
     const p = (hi - lo) * .07 || Math.abs(hi) * .02 || 1; lo -= p; hi += p; const y = v => T + PH - (v - lo) / (hi - lo) * PH, fmt = s.fmt || short; let g = '';
     for (const v of nice(lo, hi, 4)) g += `<path d="M0 ${y(v).toFixed(1)}H${W - R}" stroke="var(--line)"/><text x="${W - R + 6}" y="${(y(v) + 4).toFixed(1)}">${fmt(v)}</text>`;
     if (s.base != null && s.base > lo && s.base < hi) g += `<path d="M0 ${y(s.base).toFixed(1)}H${W - R}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
-    const st = Math.max(1, Math.floor((n - 1) / 4)); for (let i = 0; i < n; i += st) if (i === 0 || n - 1 - i > st * .5 || i === n - 1) g += `<text x="${x(i).toFixed(1)}" y="${T + PH + 18}" text-anchor="${i ? 'middle' : 'start'}">${s.xf ? s.xf(s.x[i]) : ymd(s.x[i]).slice(2, 7)}</text>`;
+    const st = Math.max(1, Math.floor((n - 1) / 4), Math.ceil((n - 1) * 48 / (W - R - 8))), tk = []; for (let i = 0; i < n; i += st) if (i === 0 || n - 1 - i > st * .5 || i === n - 1) tk.push(i);
+    const ym = i => ymd(s.x[i]).slice(2, 7), xf = s.xf || (new Set(tk.map(ym)).size < tk.length ? md : null); // 짧은 기간은 연·월이 되풀이되므로 월/일로
+    for (const i of tk) g += `<text x="${x(i).toFixed(1)}" y="${T + PH + 18}" text-anchor="${i ? 'middle' : 'start'}">${xf ? xf(s.x[i]) : ym(i)}</text>`;
     if (s.cut != null && s.cut < n - 1) g += `<rect x="${x(s.cut)}" y="${T}" width="${W - R - x(s.cut)}" height="${PH}" fill="var(--soft)" opacity=".75"/><path d="M${x(s.cut)} ${T}V${T + PH}" stroke="var(--ink)" stroke-width="1.5"/>`;
     for (const q of s.S) { let d = ''; q.v.forEach((v, i) => { if (v != null) d += (d ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }); g += `<path d="${d}" fill="none" stroke="${q.c}" stroke-width="2"/>`; }
     el.classList.add('sm-ch'); el.innerHTML = `<svg viewBox="0 0 ${W} ${T + PH + 24}" role="img" aria-label="${esc(s.label || '흐름 차트')}">${g}<path class="cx" stroke="var(--mut)" stroke-dasharray="2 3" d=""/></svg><div class="sm-tip" hidden></div>${s.S.length > 1 ? `<div class="sm-lg">${s.S.map(q => `<span><i style="background:${q.c}"></i>${esc(q.n)}</span>`).join('')}</div>` : ''}`;

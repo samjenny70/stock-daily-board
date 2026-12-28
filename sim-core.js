@@ -138,10 +138,12 @@
     const p = o.type === 'lim' ? o.p : limits(qt?.next || o.q0?.p || 0).up, amt = p * o.q;
     return amt + part(amt, feeBp);
   }
+  const byFill = (a, b) => a.fill.ts - b.fill.ts || a.ts - b.ts || (a.id < b.id ? -1 : 1);
   function fold(acct, orders, until = null) {
-    const s = { cash: acct.start, pos: new Map(), realized: 0, fees: 0, taxes: 0, trades: [], open: [], rsv: 0 };
+    const s = { cash: acct.start, pos: new Map(), realized: 0, fees: 0, taxes: 0, trades: [], open: [], frac: [], rsv: 0 };
     const L = orders.filter(o => o.ep === acct.ep);
-    const F = L.filter(o => o.status === 'filled' && o.fill && (!until || o.fill.d <= until)).sort((a, b) => a.fill.ts - b.fill.ts || a.ts - b.ts || (a.id < b.id ? -1 : 1));
+    const F = L.filter(o => o.status === 'filled' && o.fill && (!until || o.fill.d <= until)).sort(byFill);
+    const lastFr = new Map(); for (const o of L.filter(o => o.status === 'filled' && o.fill?.fr).sort(byFill)) for (const e of o.fill.fr) lastFr.set(o.c + '|' + e.d, o.id ?? o); // 합친 뒤 남는 1주 미만을 정산할 자리
     for (const o of F) {
       const f = o.fill; s.fees += f.fee; s.taxes += f.tax;
       let x = s.pos.get(o.c);
@@ -151,10 +153,17 @@
         s.trades.push({ o, f });
       } else {
         s.cash += f.amt - f.fee - f.tax;
-        const all = !x || f.q >= x.q, cs = !x ? 0 : all ? x.cost : Math.round(x.cost * f.q / x.q), as = !x ? 0 : all ? x.amt : Math.round(x.amt * f.q / x.q);
+        const all = !x || f.q >= x.q - 1e-6, cs = !x ? 0 : all ? x.cost : Math.round(x.cost * f.q / x.q), as = !x ? 0 : all ? x.amt : Math.round(x.amt * f.q / x.q);
         const pnl = f.amt - f.fee - f.tax - cs; s.realized += pnl;
         s.trades.push({ o, f, pnl, cost: cs, pct: cs ? pnl / cs * 100 : 0, held: x ? Math.round((Date.parse(f.d) - Date.parse(x.since)) / DAY) : 0 });
         if (x) { if (all) s.pos.delete(o.c); else { x.q -= f.q; x.cost -= cs; x.amt -= as; x.last = f; } }
+      }
+      for (const e of f.fr || []) { // 1주 미만은 합친 기준의 종가로 현금 정산
+        x = s.pos.get(o.c); if (!x || lastFr.get(o.c + '|' + e.d) !== (o.id ?? o) || until && until < e.d) continue;
+        const w = x.q / e.u, left = (w - Math.floor(w + 1e-6)) * e.u; if (left < 1e-6) { if (e.u === 1) x.q = Math.round(x.q); continue; }
+        const pay = Math.round(left * e.p), all = left >= x.q - 1e-6, cs = all ? x.cost : Math.round(x.cost * left / x.q), as = all ? x.amt : Math.round(x.amt * left / x.q);
+        s.cash += pay; s.realized += pay - cs; s.frac.push({ c: o.c, n: o.n, d: e.d, q: left, amt: pay, pnl: pay - cs });
+        if (all) s.pos.delete(o.c); else { x.q = +(x.q - left).toFixed(6); x.cost -= cs; x.amt -= as; }
       }
     }
     if (!until) for (const o of L) if (o.status === 'open') { s.open.push(o); if (o.side === 'B') s.rsv += o.rsv || 0; else { const x = s.pos.get(o.c); if (x) x.rsv += o.q; } }
@@ -179,9 +188,13 @@
     const f = o.fill || (o.status === 'open' ? o.q0 && { d: o.q0.d, p: o.q0.p } || { d: kst(o.ts).d } : null); if (!f) return false; if (f.d <= r.d) return true;
     const b = B.find(x => x.d === f.d); return b ? f.p > b.h * 1.1 || f.p < b.l * .9 : null; // 기억한 날 뒤의 주문은 그날 가격대와 견준다
   }
-  function rescale(o, k, key) { // k = 새 종가 / 옛 종가
-    const n = v => Math.max(1, Math.round(v / k)), y = { ...o, q: n(o.q), adj: [...(o.adj || []), +k.toFixed(6)], ...(key ? { ak: key } : {}) };
+  /* 종가는 원 단위로 반올림돼 있어 비율이 조금 어긋난다. 5대 1, 1대 10 같은 간단한 비율이 그 오차 안에 있으면 그것으로 본다 */
+  function ratio(b, r) { const x = r / b, e = Math.max(.001, .6 / Math.min(b, r)); if (x < 1) for (let n = 1; n <= 200; n++) if (Math.abs(1 / x / n - 1) <= e) return n; for (let n = 1; n <= 20; n++) { const m = Math.round(x * n); if (m && Math.abs(m / n / x - 1) <= e) return n / m; } return b / r; }
+  function rescale(o, k, key, ev) { // k = 새 종가 / 옛 종가, ev = 1주 미만을 정산할 날과 가격 {d, p}
+    const live = o.status === 'open', n = v => { const x = +(v / k).toFixed(6); return live ? Math.floor(x + 1e-6) : x; }, y = { ...o, q: n(o.q), adj: [...(o.adj || []), +k.toFixed(6)], ...(key ? { ak: key } : {}) };
     if (o.p) y.p = floorTick(Math.round(o.p * k)); if (o.fill) y.fill = { ...o.fill, q: n(o.fill.q), p: o.fill.amt / n(o.fill.q) }; if (o.q0) y.q0 = null;
+    if (o.fill && (ev || o.fill.fr)) y.fill.fr = [...(o.fill.fr || []).map(e => ({ d: e.d, p: e.p * k, u: e.u / k })), ...(ev ? [{ d: ev.d, p: ev.p, u: 1 }] : [])];
+    if (live && y.q < 1) { y.q = o.q; y.status = 'cancelled'; y.msg = '주식을 합친 뒤 1주가 되지 않아 주문을 취소했어요'; }
     return y;
   }
   function check(o, { state, qt, feeBp }) {
@@ -264,5 +277,5 @@
   const macd = (a, f = 12, s = 26, g = 9) => { const x = ema(a, f), y = ema(a, s), m = a.map((_, i) => x[i] == null || y[i] == null ? null : x[i] - y[i]), sg = ema(m, g); return { m, sg, h: m.map((v, i) => v == null || sg[i] == null ? null : v - sg[i]) }; };
   const stoch = (b, n = 14, s = 3, d = 3) => { const k = b.map((x, i) => { if (i < n - 1) return null; const w = b.slice(i - n + 1, i + 1), h = Math.max(...w.map(y => y.h)), l = Math.min(...w.map(y => y.l)); return h === l ? 50 : (x.c - l) / (h - l) * 100; }); const avg = (a, z) => a.map((_, i) => { const w = a.slice(Math.max(0, i - z + 1), i + 1); return w.length < z || w.some(v => v == null) ? null : w.reduce((p, q) => p + q, 0) / z; }); const kk = avg(k, s); return { k: kk, d: avg(kk, d) }; };
 
-  globalThis.SimCore = { DAY, OPEN, CLOSE, kst, tsOf, addDays, asofTs, tick, floorTick, onTick, step, limits, TAX, taxRate, part, cost, unpack, market, quote, evalOrder, instant, fillDoc, reserve, needScale, rescale, fold, value, check, maxBuy, curve, zig, HARM, harmonicKind, patterns, sma, ema, rma, rsi, sd, macd, stoch };
+  globalThis.SimCore = { DAY, OPEN, CLOSE, kst, tsOf, addDays, asofTs, tick, floorTick, onTick, step, limits, TAX, taxRate, part, cost, unpack, market, quote, evalOrder, instant, fillDoc, reserve, needScale, ratio, rescale, fold, value, check, maxBuy, curve, zig, HARM, harmonicKind, patterns, sma, ema, rma, rsi, sd, macd, stoch };
 })();

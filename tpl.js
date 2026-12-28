@@ -32,6 +32,7 @@
     st.textContent = '#tplMsg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:99;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--card);font-size:15px}#tplMsg[hidden]{display:none}@media(max-width:600px){.hdr .meta{flex-wrap:nowrap;gap:6px;min-width:0}.hdr .meta .tbtn{min-width:0;padding-left:6px;padding-right:0;font-size:13px;text-overflow:ellipsis}.hdr .meta .tbtn{background-position:right 4px center}#tplSel{width:' + w[0] + 'px}#themeSel{width:' + w[1] + 'px}}';
     document.head.append(st);
     const cr = document.createElement('script'); cr.src = 'cross.js'; document.head.append(cr); /* 모든 차트의 가로·세로선 */
+    const ap = document.createElement('script'); ap.src = 'app.js'; document.head.append(ap); /* 컴퓨터 앱 설치와 자료 맞추기 */
     if (box && !document.getElementById('tplSel')) {
       const s = document.createElement('select'), m = document.createElement('span');
       s.id = 'tplSel'; s.className = 'tbtn'; s.setAttribute('aria-label', '보드 디자인'); s.title = '보드 디자인';
