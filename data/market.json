@@ -1,266 +1,311 @@
 {
  "brief": {
-  "asof": "2026-12-28 22:10 (12/28 국내 마감 기준, 미국은 12/24 반일장이 마지막 마감)",
-  "headline": "트럼프, 대중 반도체 수출통제법 '서명 없이 발효' 허용 — 12/28 코스피 -2.05%(5,139), 반도체·자동차 약세 속 바이오 강세",
-  "mood": "약세",
+  "asof": "2026-12-29 18:55",
   "sample": false,
+  "headline": "코스피 5,238.44(+1.93%)·코스닥 761.80(+3.27%) 배당락일에도 동반 상승. 이차전지·전력기기·방산이 이끌었고, 미국 반도체 수출통제법은 1월 1일 발효를 앞두고 있어요.",
+  "mood": "상승",
   "points": [
-   "국내 12/28: 코스피 5,139.09(-2.05%), 코스닥 737.70(+0.06%). 코스피 투자자별 순매수 개인 -2조1,935억원, 외국인 +5,294억원, 기관 +1조7,233억원(네이버 증권)",
-   "트럼프, 대중 반도체 수출통제법에 서명하지 않되 발효는 막지 않겠다고 밝혀(12/27) 자동 발효 수순. 발효일은 로이터 1/1, NYT 1/2로 매체마다 다름",
-   "업종(네이버 증권, 시간외 포함): 건강관리기술 +6.12%, 생명과학도구및서비스 +5.93%, 소프트웨어 +5.34% 강세 / 반도체와반도체장비 -3.56%, 자동차 -4.62%, 전자제품 -4.96% 약세",
-   "관심종목(KRX 종가): SK하이닉스 -3.7%, 삼성전자 -2.7%, 삼성에피스홀딩스 +9.1%(JPM 헬스케어 기대 보도는 있으나 급등 원인은 확인하지 못함)",
-   "미국장은 12/28 밤(한국 시간 23:30) 다시 열림 — 미국 업종 등락은 12/24 기준. 쿠바 군사행동 검토 보도가 있으나 실제 공습은 확인하지 못함"
+   {
+    "text": "12/29 코스피는 99.35포인트 오른 5,238.44, 코스닥은 24.10포인트 오른 761.80으로 마감했어요. 배당락일이었고 원·달러 환율은 1,330.3원(-5.5원)이에요. 투자자별 순매수는 매체마다 숫자가 조금씩 달라 업종·수급 칸(네이버 증권)의 값을 기준으로 봐 주세요.",
+    "src": {
+     "name": "디지털타임스",
+     "url": "https://www.dt.co.kr/article/12103020"
+    }
+   },
+   {
+    "text": "이차전지가 크게 올랐어요. 삼성SDI +11.89%, 에코프로비엠 +7.85%, LG에너지솔루션 +3.65%. AI 데이터센터 ESS 수요와 중국의 배터리 수출 부가세 환급 폐지가 이유로 꼽혔어요.",
+    "src": {
+     "name": "시세24",
+     "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
+    }
+   },
+   {
+    "text": "업종 상승 상위는 우주항공과국방 +5.79%, 에너지장비 +5.42%, 전기장비 +4.95%, 전기제품 +4.08%였어요(목돈 집계).",
+    "src": {
+     "name": "목돈",
+     "url": "https://mokdon.kr/briefing/kr-2026-12-29"
+    }
+   },
+   {
+    "text": "중국 공업정보화부의 태양광·리튬배터리 생산능력 조정 지시에 태양광주가 급등했어요(HD현대에너지솔루션 +26.98%, 한화솔루션 +19.82%, OCI홀딩스 +17.82%).",
+    "src": {
+     "name": "재경일보",
+     "url": "https://news.jkn.co.kr/post/1207735"
+    }
+   },
+   {
+    "text": "미국 반도체 수출통제 현대화법은 1월 1일까지 거부권이 없으면 법이 돼요. 삼성전자·SK하이닉스의 중국 공장 장비 반입이 쟁점이에요. 발효일을 1월 1일로 쓴 매체와 1월 2일로 쓴 매체가 있어요.",
+    "src": {
+     "name": "디지털타임스",
+     "url": "https://www.dt.co.kr/article/12102976"
+    }
+   },
+   {
+    "text": "전일 미국장(12/28)은 S&P500 -0.2%, 나스닥 -0.4%로 약보합. 미국의 쿠바 공격 소식에 여행주가 내렸고 빅테크가 약했어요.",
+    "src": {
+     "name": "AP(WTOP)",
+     "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+    }
+   }
   ],
-  "market": [
-   "12/29(화) 배당락일",
-   "12/30(수) 2026년 폐장, 12/31(목) 휴장",
-   "2027-01-04(월) 첫 거래일 10:00 개장"
-  ],
+  "market": "12/30은 올해 마지막 거래일, 12/31은 휴장, 1/4 첫 거래일은 10시에 열려요.",
   "sources": [
    {
-    "name": "시사저널e",
-    "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=426056"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12103020"
    },
    {
-    "name": "뉴스1",
-    "url": "https://www.news1.kr/world/usa-canada/6399764"
+    "name": "시세24",
+    "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
    },
    {
-    "name": "서울신문",
-    "url": "https://seoul.co.kr/news/international/2026/12/29/20261229002001"
+    "name": "목돈",
+    "url": "https://mokdon.kr/briefing/kr-2026-12-29"
    },
    {
-    "name": "네이버 증권 코스피",
-    "url": "https://m.stock.naver.com/domestic/index/KOSPI/total"
+    "name": "재경일보",
+    "url": "https://news.jkn.co.kr/post/1207735"
    },
    {
-    "name": "네이버 증권 업종",
-    "url": "https://finance.naver.com/sise/sise_group.naver?type=upjong"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12102976"
    },
    {
-    "name": "뉴스핌",
-    "url": "https://newspim.com/news/view/20261225000065"
+    "name": "AP(WTOP)",
+    "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
    }
   ]
  },
  "us": {
-  "asof": "12/24(목) 미국장 마감 기준 (반일장, 오후 1시 마감)",
+  "asof": "12/28",
   "items": [
    {
+    "sector": "기술",
+    "pct": -0.13,
+    "why": "수출통제 현대화법이 서명 없이 법이 되는 수순이고 빅테크가 약했어요. 델·슈퍼마이크로 -3%대. 다만 ASML·램리서치는 약 4% 올라 장비주는 달랐어요.",
+    "src": {
+     "name": "Yahoo Finance(Investopedia)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+    }
+   },
+   {
     "sector": "커뮤니케이션",
-    "pct": 1.21,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
+    "pct": -0.87,
+    "why": "알파벳·메타가 약 1% 내렸어요.",
     "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "부동산",
-    "pct": 1.19,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "금융",
-    "pct": 1.04,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "헬스케어",
-    "pct": 0.96,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "에너지",
-    "pct": 0.88,
-    "why": "장 전 브렌트유는 오히려 -0.57%(80.84달러, 트럼프 \"이란 추가 조치 계획 없다\")였음. 업종 상승 원인은 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "소재",
-    "pct": 0.85,
-    "why": "희토류·핵심광물주가 장 초반 하락(무역휴전 연장·중국 희토류 규제 검토 보도)했다가 트럼프의 반도체법 서명 발언 뒤 반등 마감(MP +3.69%, USAR +4.73%). 업종 전체 상승의 원인인지는 확인하지 못함",
-    "src": {
-     "name": "StockTitan",
-     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
-    }
-   },
-   {
-    "sector": "유틸리티",
-    "pct": 0.78,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "필수소비재",
-    "pct": 0.72,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   },
-   {
-    "sector": "산업재",
-    "pct": 0.65,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
-    "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+     "name": "Yahoo Finance(Investopedia)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
     }
    },
    {
     "sector": "임의소비재",
-    "pct": 0.52,
-    "why": "11개 업종이 모두 오른 반일장(상승 종목이 하락 종목의 약 4배). 이 업종만의 원인은 기사에서 확인하지 못함",
+    "pct": -0.42,
+    "why": "미국의 쿠바 공격 소식에 여행주가 내렸고 테슬라는 -1.95%였어요.",
     "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+     "name": "Vistap Global",
+     "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
     }
    },
    {
-    "sector": "기술",
-    "pct": 0.45,
-    "why": "대형 기술주와 사이버보안주가 상승을 이끌었다는 보도(엔비디아·오라클·마이크로소프트 상승, CIBR +1% 이상·BUG 약 +2%, 포티넷·시스코·팔로알토 52주 신고가). 다만 XLK 상승 폭은 11개 업종 중 가장 작았고, 같은 날 반도체지수 -0.90%·AMD 하락이 부담이 된 것으로 보임(추정)",
+    "sector": "필수소비재",
+    "pct": 0.31,
+    "why": "방어주로 돈이 몰렸어요. 달러트리 +4.3%, 달러제너럴·허쉬·타깃이 올랐어요.",
     "src": {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+     "name": "Vistap Global",
+     "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
     }
+   },
+   {
+    "sector": "에너지",
+    "pct": 0.35,
+    "why": "쿠바 소식에 브렌트유가 한때 82달러를 넘었다가 상승폭을 줄였어요(WTI 80.16달러).",
+    "src": {
+     "name": "Vistap Global",
+     "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+    }
+   },
+   {
+    "sector": "금융",
+    "pct": -0.21,
+    "why": "확인하지 못함"
+   },
+   {
+    "sector": "헬스케어",
+    "pct": -0.07,
+    "why": "모더나가 6% 넘게 내려 S&P500에서 가장 많이 떨어졌어요.",
+    "src": {
+     "name": "Yahoo Finance(Investopedia)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+    }
+   },
+   {
+    "sector": "산업재",
+    "pct": 0.0,
+    "why": "확인하지 못함"
+   },
+   {
+    "sector": "소재",
+    "pct": 0.28,
+    "why": "확인하지 못함"
+   },
+   {
+    "sector": "부동산",
+    "pct": 0.02,
+    "why": "확인하지 못함"
+   },
+   {
+    "sector": "유틸리티",
+    "pct": -0.14,
+    "why": "확인하지 못함"
    }
   ],
-  "note": "다우 50,539.15(+0.86%), S&P 500 7,430.93(+0.71%), 나스닥 25,187.15(+0.63%), 러셀2000 2,701.40(+0.5%), 필라델피아 반도체 -0.90%. 등락률은 업종 ETF 종가 기준(12/24 봉은 Yahoo 5분봉·정규장 종가로 채움). 국내 영향: 트럼프 서명 의사로 12/28 개장 때 반도체 대중 규제 부담이 다시 부각될 수 있음(서명·시행 전이라 확정 아님)",
-  "src": {
-   "name": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-  }
+  "note": "등락률은 업종 ETF(XLK 등) 12/24→12/28 종가로 계산. 원인은 기사에서 확인한 것만 적었고, 그 업종만의 원인을 못 찾은 곳은 \"확인하지 못함\". 필라델피아 반도체지수는 +0.84%(9,825.07)로 보도됐지만 날짜 표기가 분명하지 않아요.",
+  "src": [
+   {
+    "name": "AP(WTOP)",
+    "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+   },
+   {
+    "name": "Vistap Global",
+    "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+   },
+   {
+    "name": "Yahoo Finance(Investopedia)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+   }
+  ]
  },
  "links": [
   {
-   "news": "트럼프, 대중 반도체 수출통제법 '서명 없이 발효' 허용(12/27) — 발효일은 매체마다 1/1~1/2",
+   "news": "미국 반도체 수출통제 현대화법이 1월 1일까지 거부권이 없으면 발효돼요. 중국 낸드 생산 비중이 삼성전자 30~35%, SK하이닉스 40~45%예요.",
    "src": {
-    "name": "뉴스1",
-    "url": "https://www.news1.kr/world/usa-canada/6399764"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12102976"
    },
    "impact": "-",
    "industries": [
     "메모리 반도체",
-    "반도체 장비"
+    "중국 생산 거점"
    ],
    "kr": [
     {
      "name": "SK하이닉스",
      "code": "000660",
-     "why": "중국 우시·다롄 공장 보유 — 장비 반입·유지보수 허가 부담이 쟁점. 12/28 KRX 종가 -3.7%로 코스피 하락을 이끎"
+     "why": "다롄·충칭·우시에 중국 공장이 있고 다롄 장비 반입이 거절된 적이 있어요"
     },
     {
      "name": "삼성전자",
      "code": "005930",
-     "why": "중국 시안 낸드 공장 보유, 같은 허가 쟁점. 12/28 -2.7%"
-    },
-    {
-     "name": "테크윙",
-     "code": "089030",
-     "why": "반도체 검사장비 — 업황 심리에 연동(이 법의 직접 영향 보도는 없음, 추정). 12/28 -2.4%"
+     "why": "시안·쑤저우 공장의 장비 반입 허가가 쟁점이에요"
     }
    ]
   },
   {
-   "news": "JPM 헬스케어 콘퍼런스 기대·중국과 협력 넓히는 K바이오 보도 — 코스피 2% 하락 속 바이오 강세",
+   "news": "중국의 배터리 수출 부가세 환급 폐지와 AI 데이터센터 ESS 수요로 이차전지가 급등했어요.",
    "src": {
-    "name": "머니투데이(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/008/0005460965"
+    "name": "시세24",
+    "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
    },
    "impact": "+",
    "industries": [
-    "바이오·제약",
-    "AI 신약 개발"
-   ],
-   "kr": [
-    {
-     "name": "삼성에피스홀딩스",
-     "code": "0126Z0",
-     "why": "12/28 +9.1%(뉴스1 '코스피 2% 빠져도 바이오 방긋'). 급등의 직접 원인은 확인하지 못함"
-    },
-    {
-     "name": "올릭스",
-     "code": "226950",
-     "why": "새해 JPM 헬스케어 콘퍼런스 출격 보도(아이뉴스24), 12/28 +3.3%"
-    },
-    {
-     "name": "HK이노엔",
-     "code": "195940",
-     "why": "2028년 비만약 출시 예고 보도(블로터), 12/28 +0.5%"
-    }
-   ]
-  },
-  {
-   "news": "ISC, 올해 매출 전망 3,200억원으로 상향 정정 공정공시(12/28) — 반도체 테스트 소켓",
-   "src": {
-    "name": "이데일리(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/018/0006431477"
-   },
-   "impact": "+",
-   "industries": [
-    "반도체 테스트 부품"
-   ],
-   "kr": [
-    {
-     "name": "ISC",
-     "code": "095340",
-     "why": "전망 상향 공시에도 반도체주 약세로 12/28 -2.6%(10월 목표는 매출 3,000억원)"
-    },
-    {
-     "name": "리노공업",
-     "code": "058470",
-     "why": "같은 테스트 부품 업종 — 업황 심리 연동(직접 관련 보도 없음, 추정). 12/28 -1.7%"
-    }
-   ]
-  },
-  {
-   "news": "삼성증권 \"삼성·현대차 로봇 동맹\" 전망 — 현대차 로봇 플랫폼에 삼성SDI 배터리 공급 시나리오, 현대차그룹주 한 달 새 급등",
-   "src": {
-    "name": "한국경제",
-    "url": "https://n.news.naver.com/mnews/article/015/0005369703"
-   },
-   "impact": "+",
-   "industries": [
-    "로봇",
-    "배터리",
-    "자동차 소프트웨어"
+    "이차전지",
+    "ESS"
    ],
    "kr": [
     {
      "name": "삼성SDI",
      "code": "006400",
-     "why": "현대차 모베드·PnD에 배터리 공급 전망(삼성증권), GV90에 각형 배터리 탑재"
+     "why": "ESS 수요 기대로 +11.89%"
     },
     {
-     "name": "현대오토에버",
-     "code": "307950",
-     "why": "12/24 +9.17%(50만원), 한 달 새 +79.21% — CES 2027 로봇·자율주행 기대(한국경제)"
+     "name": "에코프로비엠",
+     "code": "247540",
+     "why": "양극재, +7.85%"
     },
     {
-     "name": "현대차",
-     "code": "005380",
-     "why": "12/23 아틀라스·로보택시 영상 공개, 기아는 1/5 CES 미디어데이에서 아틀라스 물류 전략 공개 예정"
+     "name": "LG에너지솔루션",
+     "code": "373220",
+     "why": "+3.65%"
+    }
+   ]
+  },
+  {
+   "news": "중국 공업정보화부가 태양광·리튬배터리 생산능력 조정을 지시했어요. 중국 업체의 공급 과잉이 줄 수 있다는 기대예요.",
+   "src": {
+    "name": "재경일보",
+    "url": "https://news.jkn.co.kr/post/1207735"
+   },
+   "impact": "+",
+   "industries": [
+    "태양광",
+    "리튬배터리 소재"
+   ],
+   "kr": [
+    {
+     "name": "HD현대에너지솔루션",
+     "code": "322000",
+     "why": "태양광 모듈, +26.98%"
+    },
+    {
+     "name": "한화솔루션",
+     "code": "009830",
+     "why": "미국에 태양광 공장이 있고 +19.82%"
+    },
+    {
+     "name": "OCI홀딩스",
+     "code": "010060",
+     "why": "폴리실리콘, +17.82%"
+    }
+   ]
+  },
+  {
+   "news": "미국이 쿠바의 드론·미사일 시설을 공격했어요(12/28). 국내에서는 우주항공과국방 업종이 +5.79%로 가장 많이 올랐어요.",
+   "src": {
+    "name": "AP(WTOP)",
+    "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+   },
+   "impact": "+",
+   "industries": [
+    "방산"
+   ],
+   "kr": [
+    {
+     "name": "한화에어로스페이스",
+     "code": "012450",
+     "why": "777,000원(+5.71%)"
+    },
+    {
+     "name": "한화시스템",
+     "code": "272210",
+     "why": "국방 AI 개발 착수 소식이 겹쳐 강세"
+    }
+   ]
+  },
+  {
+   "news": "에너지장비(+5.42%)·전기장비(+4.95%)·전기제품(+4.08%) 업종이 함께 올랐어요.",
+   "src": {
+    "name": "목돈",
+    "url": "https://mokdon.kr/briefing/kr-2026-12-29"
+   },
+   "impact": "+",
+   "industries": [
+    "전력기기"
+   ],
+   "kr": [
+    {
+     "name": "HD현대일렉트릭",
+     "code": "267260",
+     "why": "+6.84%, 미국 텍사스 변압기 수주가 보도된 뒤"
+    },
+    {
+     "name": "LS ELECTRIC",
+     "code": "010120",
+     "why": "+5.48%"
+    },
+    {
+     "name": "두산에너빌리티",
+     "code": "034020",
+     "why": "+4.88%"
     }
    ]
   }
@@ -395,122 +440,112 @@
  },
  "news": [
   {
-   "t": "12/28",
-   "cat": "국내",
-   "title": "코스피 5,139.09(-2.05%)·코스닥 737.70(+0.06%) 마감",
+   "t": "2026-12-29 18:55",
+   "cat": "국내 시장",
+   "title": "코스피 5,238.44(+1.93%), 코스닥 761.80(+3.27%) 배당락일 동반 상승",
    "src": {
-    "name": "시사저널e",
-    "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=426056"
-   },
-   "impact": "-"
-  },
-  {
-   "t": "12/28",
-   "cat": "국내",
-   "title": "'美 반도체 규제' 개미 2.2조 매도…코스피 2% 하락",
-   "src": {
-    "name": "뉴스1(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/421/0009368419"
-   },
-   "impact": "-"
-  },
-  {
-   "t": "12/27",
-   "cat": "정책",
-   "title": "트럼프, 대중 반도체 수출통제법 서명 안 하되 발효 허용 — 자동 발효 수순",
-   "src": {
-    "name": "뉴스1",
-    "url": "https://www.news1.kr/world/usa-canada/6399764"
-   },
-   "impact": "-"
-  },
-  {
-   "t": "12/29",
-   "cat": "해외",
-   "title": "수출통제법 발효일 매체마다 달라(로이터 1/1, NYT 1/2)",
-   "src": {
-    "name": "서울신문",
-    "url": "https://seoul.co.kr/news/international/2026/12/29/20261229002001"
-   },
-   "impact": "-"
-  },
-  {
-   "t": "12/28",
-   "cat": "정책",
-   "title": "미국 대중 반도체 수출통제법 자동 발효 수순 보도",
-   "src": {
-    "name": "인더스트리뉴스",
-    "url": "https://www.industrynews.co.kr/news/articleView.html?idxno=92363"
-   },
-   "impact": "-"
-  },
-  {
-   "t": "12/28",
-   "cat": "국내",
-   "title": "코스피 2% 빠져도 바이오 '방긋'…삼성에피스홀딩스 9%↑",
-   "src": {
-    "name": "뉴스1(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/421/0009368500"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12103020"
    },
    "impact": "+"
   },
   {
-   "t": "12/28",
-   "cat": "국내",
-   "title": "JPM 헬스케어 기대감에 바이오주 상승",
+   "t": "2026-12-29 18:55",
+   "cat": "이차전지",
+   "title": "삼성SDI +11.89%·에코프로비엠 +7.85%, ESS 수요와 중국 부가세 환급 폐지",
    "src": {
-    "name": "머니투데이(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/008/0005460965"
+    "name": "시세24",
+    "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
    },
    "impact": "+"
   },
   {
-   "t": "12/28",
-   "cat": "기업",
-   "title": "ISC, 올해 매출액 전망치 3,200억원으로 상향",
+   "t": "2026-12-29 18:55",
+   "cat": "반도체",
+   "title": "미국 반도체 수출통제법 1월 1일 발효 수순, 삼성·하이닉스 중국 공장 쟁점",
    "src": {
-    "name": "이데일리(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/018/0006431477"
-   },
-   "impact": "+"
-  },
-  {
-   "t": "12/28",
-   "cat": "기업",
-   "title": "SK하이닉스 '3D 적층 D램' 판 키운다",
-   "src": {
-    "name": "한국경제(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/015/0005370669"
-   },
-   "impact": "+"
-  },
-  {
-   "t": "12/28",
-   "cat": "기업",
-   "title": "HK이노엔 2028년 비만약 출시 예고",
-   "src": {
-    "name": "블로터(기사 제목 기준)",
-    "url": "https://n.news.naver.com/mnews/article/293/0000095499"
-   },
-   "impact": "+"
-  },
-  {
-   "t": "12/25",
-   "cat": "해외",
-   "title": "미국, 쿠바 군사행동 검토 보도(실제 공습은 확인하지 못함)",
-   "src": {
-    "name": "뉴스핌",
-    "url": "https://newspim.com/news/view/20261225000065"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12102976"
    },
    "impact": "-"
   },
   {
-   "t": "12/24",
-   "cat": "해외",
-   "title": "뉴욕증시 반일장 상승 — 다우 50,539(+0.86%), S&P 500 +0.71%, 산타랠리 기대",
+   "t": "2026-12-29 18:55",
+   "cat": "태양광",
+   "title": "중국 공업정보화부 생산능력 조정 지시에 태양광주 급등",
    "src": {
-    "name": "CNBC",
-    "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+    "name": "재경일보",
+    "url": "https://news.jkn.co.kr/post/1207735"
+   },
+   "impact": "+"
+  },
+  {
+   "t": "2026-12-29 18:55",
+   "cat": "업종",
+   "title": "우주항공과국방 +5.79%, 에너지장비 +5.42%, 전기장비 +4.95%",
+   "src": {
+    "name": "목돈",
+    "url": "https://mokdon.kr/briefing/kr-2026-12-29"
+   },
+   "impact": "+"
+  },
+  {
+   "t": "2026-12-29 18:55",
+   "cat": "국내 시장",
+   "title": "배당락일 코스피·코스닥 마감 시황",
+   "src": {
+    "name": "이뉴스투데이",
+    "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2509739"
+   },
+   "impact": "+"
+  },
+  {
+   "t": "2026-12-29 18:55",
+   "cat": "반도체",
+   "title": "SK하이닉스 현금배당 14.1조원 규모 보도",
+   "src": {
+    "name": "비즈니스코리아",
+    "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284834"
+   },
+   "impact": "+"
+  },
+  {
+   "t": "2026-12-29 18:55",
+   "cat": "국내 시장",
+   "title": "12/29 마감 시황과 업종별 흐름",
+   "src": {
+    "name": "프리진뉴스",
+    "url": "https://freezinenews.com/news/articleView.html?idxno=32923"
+   },
+   "impact": "+"
+  },
+  {
+   "t": "2026-12-28",
+   "cat": "미국 시장",
+   "title": "미국 3대 지수 약보합, 쿠바 공격에 여행주 하락",
+   "src": {
+    "name": "AP(WTOP)",
+    "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+   },
+   "impact": "-"
+  },
+  {
+   "t": "2026-12-28",
+   "cat": "미국 시장",
+   "title": "모더나 -6%대, 델·슈퍼마이크로 -3%대, ASML·램리서치 +4%",
+   "src": {
+    "name": "Yahoo Finance(Investopedia)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+   },
+   "impact": "-"
+  },
+  {
+   "t": "2026-12-28",
+   "cat": "미국 시장",
+   "title": "방어주 강세(달러트리 +4.3%), 유가 한때 급등",
+   "src": {
+    "name": "Vistap Global",
+    "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
    },
    "impact": "+"
   }
@@ -518,111 +553,79 @@
  "calendar": {
   "items": [
    {
-    "d": "12/28(월)",
-    "t": "(ET 9:45)",
-    "title": "미국 12월 시카고 PMI (Briefing.com 기준, 이전 57.4 — Quantumvest는 12/31로 표기)",
-    "c": "US",
-    "imp": 1
+    "d": "2026-12-30",
+    "t": "",
+    "title": "올해 마지막 거래일(코스피200 위클리 옵션 만기)",
+    "c": "KR",
+    "imp": 3
    },
    {
-    "d": "12/28(월)",
-    "t": "(ET 14:00)",
-    "title": "FOMC 의사록(12/8~9 회의) — Briefing.com 12/28, 다른 자료는 12/30로 표기",
+    "d": "2026-12-30",
+    "t": "08:00",
+    "title": "11월 산업활동동향",
+    "c": "KR",
+    "imp": 2
+   },
+   {
+    "d": "2026-12-31",
+    "t": "",
+    "title": "국내 증시 휴장",
+    "c": "KR",
+    "imp": 2
+   },
+   {
+    "d": "2026-12-31",
+    "t": "04:00",
+    "title": "FOMC 의사록 공개",
     "c": "US",
     "imp": 3
    },
    {
-    "d": "12/29(화)",
-    "t": "09:00",
-    "title": "배당락일",
+    "d": "2026-12-31",
+    "t": "08:00",
+    "title": "12월 소비자물가",
     "c": "KR",
     "imp": 2
-   },
-   {
-    "d": "12/30(수)",
-    "t": "15:30",
-    "title": "2026년 국내 증시 폐장일(정규장 정상 운영)",
-    "c": "KR",
-    "imp": 2
-   },
-   {
-    "d": "12/31(목)",
-    "t": "종일",
-    "title": "국내 증시 연말 휴장",
-    "c": "KR",
-    "imp": 1
-   },
-   {
-    "d": "12/31(목)",
-    "t": "(ET 8:30)",
-    "title": "미국 주간 신규 실업수당 청구(직전 18.1만건)",
-    "c": "US",
-    "imp": 2
-   },
-   {
-    "d": "2027-01",
-    "t": "-",
-    "title": "넥스트레이드 거래 종목 630개로 확대",
-    "c": "KR",
-    "imp": 1
    },
    {
     "d": "2027-01-01",
-    "t": "-",
-    "title": "대중 반도체 수출통제법 발효(로이터 1/1, NYT 1/2 — 매체마다 다름). 트럼프는 서명 없이 발효 허용",
+    "t": "",
+    "title": "미국 반도체 수출통제 현대화법 발효 시점(1월 2일로 쓴 매체도 있음)·미국 휴장",
     "c": "US",
     "imp": 3
    },
    {
-    "d": "2027-01-04(월)",
-    "t": "10:00",
-    "title": "2027년 국내 증시 첫 거래일(1시간 늦게 개장)",
+    "d": "2027-01-01",
+    "t": "09:00",
+    "title": "12월 수출입 동향",
     "c": "KR",
-    "imp": 2
-   },
-   {
-    "d": "2027-01-06~09",
-    "t": "-",
-    "title": "CES 2027(라스베이거스) — 현대차그룹 아틀라스·로보택시, LG전자 로봇 등",
-    "c": "US",
-    "imp": 2
-   },
-   {
-    "d": "2027-01-08(금)",
-    "t": "(ET 8:30)",
-    "title": "미국 12월 고용보고서",
-    "c": "US",
     "imp": 3
    },
    {
-    "d": "2027-01-10",
-    "t": "-",
-    "title": "중국 희토류 수출통제 유예 공지 만료일(무역휴전은 7/10까지 연장)",
-    "c": "CN",
+    "d": "2027-01-04",
+    "t": "10:00",
+    "title": "새해 첫 거래일(10시 개장)",
+    "c": "KR",
     "imp": 2
    }
   ],
   "src": {
-   "name": "서플",
-   "url": "https://supple.kr/news/cmxzr6m1e1loe14fxf4jplsvi"
+   "name": "목돈",
+   "url": "https://mokdon.kr/briefing/kr-2026-12-29"
   },
-  "note": "배당 일정은 서플·파이낸셜뉴스 정리 기준(12월 말 기준일 회사만 해당, 배당 기준일을 이듬해로 옮긴 회사가 많다는 보도가 있어 종목별 공시 확인 필요). 미국 일정은 Briefing.com·Quantumvest 기준이며 시카고 PMI·FOMC 의사록 날짜는 자료마다 다름. 거부권 시한은 뉴스핌, 넥스트레이드 확대는 파이낸셜뉴스, CES 일정은 파이낸셜뉴스(현대차그룹주) 보도 / 12/25 갱신: 서명 시한은 Tech Times·VLSI.kr, 고용보고서는 The Company Chronicle, 희토류 유예 만료는 StockTitan 보도 / 12/28 갱신: 수출통제법 발효일은 서울신문(로이터·NYT 인용) 보도",
+  "note": "일정은 기사에서 확인한 것만. 시각이 빈 칸은 미수집.",
   "srcs": [
    {
-    "name": "Tech Times",
-    "url": "https://www.techtimes.com/articles/332970/20261224/trump-says-shield-only-nvidia-blackwell-chip-export-bill-would-bar-china-licenses-add-tracking.htm"
+    "name": "목돈",
+    "url": "https://mokdon.kr/briefing/kr-2026-12-29"
    },
    {
-    "name": "The Company Chronicle",
-    "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
+    "name": "디지털타임스",
+    "url": "https://www.dt.co.kr/article/12102976"
    },
    {
-    "name": "StockTitan",
-    "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
-   },
-   {
-    "name": "서울신문",
-    "url": "https://seoul.co.kr/news/international/2026/12/29/20261229002001"
+    "name": "시세24",
+    "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
    }
   ]
  },
@@ -2422,8 +2425,107 @@
   }
  },
  "hub": {
-  "asof": "2026-12-28 22:10",
+  "asof": "2026-12-29 18:55",
   "issues": [
+   {
+    "tier": "o",
+    "cat": "반도체",
+    "d": "12/29",
+    "title": "수출통제법 1월 1일 발효 수순",
+    "body": "거부권이 없으면 1월 1일 법이 돼요. 중국 낸드 생산 비중이 삼성전자 30~35%, SK하이닉스 40~45%(트렌드포스)예요.",
+    "src": {
+     "name": "디지털타임스",
+     "url": "https://www.dt.co.kr/article/12102976"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "이차전지",
+    "d": "12/29",
+    "title": "이차전지 급등: ESS 수요·중국 부가세 환급 폐지",
+    "body": "삼성SDI +11.89%, 에코프로비엠 +7.85%, 에코프로 +7.60%, LG에너지솔루션 +3.65%.",
+    "src": {
+     "name": "시세24",
+     "url": "https://sise24.com/insight/2026-12-29-d076d5dd"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "태양광",
+    "d": "12/29",
+    "title": "중국 생산능력 조정 지시에 태양광 급등",
+    "body": "HD현대에너지솔루션 +26.98%, 한화솔루션 +19.82%, OCI홀딩스 +17.82%.",
+    "src": {
+     "name": "재경일보",
+     "url": "https://news.jkn.co.kr/post/1207735"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "업종",
+    "d": "12/29",
+    "title": "방산·전력기기 업종 강세",
+    "body": "우주항공과국방 +5.79%, 에너지장비 +5.42%, 전기장비 +4.95%, 전기제품 +4.08%. 국민성장펀드 대상에 우주항공·양자가 더해졌다는 소식도 있었어요.",
+    "src": {
+     "name": "목돈",
+     "url": "https://mokdon.kr/briefing/kr-2026-12-29"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "국내 시장",
+    "d": "12/29",
+    "title": "배당락일에도 코스피 +1.93%",
+    "body": "코스피 5,238.44, 코스닥 761.80. 원·달러 1,330.3원. 투자자별 금액은 매체마다 조금씩 달라요.",
+    "src": {
+     "name": "디지털타임스",
+     "url": "https://www.dt.co.kr/article/12103020"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "반도체",
+    "d": "12/29",
+    "title": "SK하이닉스 현금배당 14.1조원",
+    "body": "SK하이닉스의 현금배당 규모가 14.1조원으로 보도됐어요.",
+    "src": {
+     "name": "비즈니스코리아",
+     "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284834"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "미국",
+    "d": "12/28",
+    "title": "미국 쿠바 공격, 여행주 하락",
+    "body": "S&P500 7,418.97(-0.2%), 나스닥 25,090.63(-0.4%). 여행주와 빅테크가 약했어요.",
+    "src": {
+     "name": "AP(WTOP)",
+     "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "미국",
+    "d": "12/28",
+    "title": "연준 1·3월 인상 예상",
+    "body": "12/9 인상으로 기준금리는 4.00~4.25%이고 시장은 1월·3월 추가 인상을 예상해요. 1월 1일 미국 휴장.",
+    "src": {
+     "name": "Yahoo Finance(Investopedia)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+    }
+   },
+   {
+    "tier": "o",
+    "cat": "미국",
+    "d": "12/28",
+    "title": "방어주로 이동, 10년물 5.04%",
+    "body": "달러트리 +4.3%, 모더나 약 -8%, 테슬라 -1.95%, 마이크론 약 -3%. 10년물 금리 5.04%, 금 3,606.60달러.",
+    "src": {
+     "name": "Vistap Global",
+     "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+    }
+   },
    {
     "tier": "o",
     "cat": "국내",
@@ -3010,28 +3112,6 @@
     }
    },
    {
-    "tier": "n",
-    "cat": "커뮤니티",
-    "d": "12/21",
-    "title": "[주갤] \"수출 역대 최대인데 삼전·하닉 제자리, 돈은 현대차로 갔음\"",
-    "body": "수급 쏠림에 대한 커뮤니티 해석입니다(추측). 12/22~24 현대차그룹 강세와 맞물린 이야기.",
-    "src": {
-     "name": "디시인사이드 주식갤러리",
-     "url": "https://gall.dcinside.com/board/view/?id=neostock&no=7386462"
-    }
-   },
-   {
-    "tier": "n",
-    "cat": "커뮤니티",
-    "d": "12/21",
-    "title": "[주갤] \"배당 받으려면 28일까지 사야 되는 거\"",
-    "body": "커뮤니티 글. 실제로는 기준일을 바꾼 회사가 많아 종목별 확인이 필요합니다.",
-    "src": {
-     "name": "디시인사이드 주식갤러리",
-     "url": "https://gall.dcinside.com/board/view/?id=neostock&no=7386053"
-    }
-   },
-   {
     "tier": "o",
     "cat": "시황",
     "d": "12/23",
@@ -3220,17 +3300,6 @@
     }
    },
    {
-    "tier": "o",
-    "cat": "미국",
-    "d": "12/21",
-    "title": "앤트로픽, 12/21부터 나스닥100 편입",
-    "body": "Fast Entry 규정으로 상장 약 한 달 만에 편입. JP모건은 120억달러 이상의 패시브 수요를 추정했습니다. 12/22에는 수출통제 강화 여파로 하락 보도.",
-    "src": {
-     "name": "Bloomberg Government",
-     "url": "https://news.bgov.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review"
-    }
-   },
-   {
     "tier": "n",
     "cat": "커뮤니티",
     "d": "12/23",
@@ -3287,39 +3356,6 @@
    },
    {
     "tier": "o",
-    "cat": "수급",
-    "d": "12/21",
-    "title": "기관 1.3조원 순매수로 코스피 2.72% 급등(5,290.34)",
-    "body": "외국인은 12거래일째 순매도(4,210억원)였지만 기관이 홀로 1조2,962억원을 샀습니다.",
-    "src": {
-     "name": "아시아경제",
-     "url": "https://view.asiae.co.kr/article/2026122116025795689"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "정책",
-    "d": "12/21",
-    "title": "미 하원 331대 0 가결, 대통령 서명만 남아",
-    "body": "백악관은 서명 여부를 밝히지 않았습니다. 서명 전까지는 시행 시점과 세부 규정이 확정되지 않았습니다.",
-    "src": {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/house-unanimously-passes-export-control-legislation-after-nvidia-hearings-bill-heads-to-trumps-desk-214905125.html"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "정책",
-    "d": "12/21",
-    "title": "법안 핵심: 첨단 칩 수출 금지·위치 검증·동맹국 장비 규제",
-    "body": "AI Overwatch Act(적대국에 최고 성능 칩 수출 금지), Chip Security Act(수출 칩 위치 추적), MATCH Act(동맹국 장비 규제 동참) 등이 포함됐다는 설명. 법안 수는 매체마다 3~5건으로 다르게 집계됩니다.",
-    "src": {
-     "name": "NPR",
-     "url": "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill"
-    }
-   },
-   {
-    "tier": "o",
     "cat": "반도체",
     "d": "12/22",
     "title": "TC 본더·하이브리드 본더까지 대중 수출통제",
@@ -3338,17 +3374,6 @@
     "src": {
      "name": "프레스나인",
      "url": "https://www.press9.kr/news/articleView.html?idxno=90704"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "반도체",
-    "d": "12/21",
-    "title": "\"HBM 79% 쥔 삼성·SK, 수출통제법의 조건부 승자\"",
-    "body": "중국 HBM 추격이 막히면 국내 업체가 반사이익을 볼 수 있다는 분석. 다만 12/22 주가는 악재로 반응했습니다.",
-    "src": {
-     "name": "글로벌이코노믹",
-     "url": "https://www.g-enews.com/article/World/2026/12/202612211102137982fbbec65dfb_1"
     }
    },
    {
@@ -3375,50 +3400,6 @@
    },
    {
     "tier": "o",
-    "cat": "정책",
-    "d": "12/21",
-    "title": "유럽, 미국 수출통제법에 반발",
-    "body": "동맹국 장비 규제 조항을 두고 EU 측이 '불필요하다'는 반응을 냈다는 보도. ASML 등 유럽 장비업체 영향이 거론됩니다.",
-    "src": {
-     "name": "Benzinga",
-     "url": "https://www.benzinga.com/markets/tech/26/12/64364146/chip-export-bill-china-eu-trump"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "자동차·로봇",
-    "d": "12/21",
-    "title": "현대차 15.23% 급등, 로봇·피지컬 AI 기대",
-    "body": "CES 2027을 앞두고 31만4,000원 마감. 증권가는 실적보다 기대 선반영 측면이 크다고 봅니다.",
-    "src": {
-     "name": "시사저널e",
-     "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425920"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "조선·방산",
-    "d": "12/21",
-    "title": "수출통제 공포에 반도체 휘청, 조선·방산·보안은 강세",
-    "body": "업종별 차별화 장세. 12/22에도 제약·방산·조선·자동차가 상대적으로 선방했다는 보도(서울신문).",
-    "src": {
-     "name": "경제타임스",
-     "url": "https://www.ket.kr/news/article.html?no=42814"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "금리·환율",
-    "d": "12/21",
-    "title": "미 10년물 5.02%, 1월 인상 확률 약 83%",
-    "body": "주식 반등과 견조한 지표로 추가 인상 기대가 다시 커졌다는 보도. 소수점 수치는 매체마다 조금씩 다릅니다.",
-    "src": {
-     "name": "Daily Letter",
-     "url": "https://dailyletter.us/story/10-year-treasury-yield-closes-5-02-percent-chicago-fed-index-falls-minus-0"
-    }
-   },
-   {
-    "tier": "o",
     "cat": "금리·환율",
     "d": "12/22",
     "title": "원/달러 1,339.3원(+6.9원)",
@@ -3438,124 +3419,17 @@
      "name": "메디코파마",
      "url": "https://www.medicopharma.co.kr/news/articleView.html?idxno=71051"
     }
-   },
-   {
-    "tier": "o",
-    "cat": "미국장",
-    "d": "12/21",
-    "title": "S&P 500 4거래일 연속 상승, 커뮤니케이션 서비스 주도",
-    "body": "알파벳·메타 강세. 반도체는 수출통제 표결을 앞두고 약했습니다.",
-    "src": {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-hit-five-125245389.html"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "AI·빅테크",
-    "d": "12/21",
-    "title": "엔비디아 +0.2%, 장중 +3.3%에서 상승분 반납",
-    "body": "주말 상원 통과 법안이 부담으로 거론됐습니다.",
-    "src": {
-     "name": "AP (WPTF 게재)",
-     "url": "https://www.wptf.com/2026/12/21/20158/"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "AI·빅테크",
-    "d": "12월",
-    "title": "뉴욕주 검찰, 엔비디아 이사회 조사 착수",
-    "body": "젠슨 황과 중국 스파이 의혹 인물의 관계를 이사회가 어디까지 알았는지 조사. 캘리포니아 검찰도 앞서 소환장을 보냈다는 보도.",
-    "src": {
-     "name": "Yahoo News",
-     "url": "https://www.yahoo.com/news/us/article/ny-attorney-general-letitia-james-launches-investigation-into-nvidia-over-jensen-huangs-affair-with-alleged-chinese-spy-170452859.html"
-    }
-   },
-   {
-    "tier": "b",
-    "cat": "정책",
-    "d": "12/21",
-    "title": "슈머 \"젠슨 황과 엔비디아가 안보를 팔아 이익을 챙기던 시대는 끝나간다\"",
-    "body": "미 상원 민주당 원내대표의 법안 통과 관련 발언(보도 인용). 정치적 발언으로, 실제 규정은 서명·시행 후 확인해야 합니다.",
-    "who": "척 슈머 상원의원",
-    "src": {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/house-unanimously-passes-export-control-legislation-after-nvidia-hearings-bill-heads-to-trumps-desk-214905125.html"
-    }
-   },
-   {
-    "tier": "b",
-    "cat": "정책",
-    "d": "12/21",
-    "title": "짐 뱅크스 \"역대 가장 강력한 수출통제 패키지\"",
-    "body": "톰 코튼 상원의원도 하원 처리를 환영했다는 보도.",
-    "who": "짐 뱅크스·톰 코튼 상원의원",
-    "src": {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/house-unanimously-passes-export-control-legislation-after-nvidia-hearings-bill-heads-to-trumps-desk-214905125.html"
-    }
-   },
-   {
-    "tier": "b",
-    "cat": "AI·빅테크",
-    "d": "12월",
-    "title": "젠슨 황 \"그가 스파이라고 생각하지 않는다\"",
-    "body": "비공개 의회 청문회 발언으로 보도. 민감 정보를 건넸다고도 생각하지 않는다고 말했습니다. 이사회 조사는 진행 중.",
-    "who": "젠슨 황 엔비디아 CEO",
-    "src": {
-     "name": "Yahoo News",
-     "url": "https://www.yahoo.com/news/us/article/ny-attorney-general-letitia-james-launches-investigation-into-nvidia-over-jensen-huangs-affair-with-alleged-chinese-spy-170452859.html"
-    }
-   },
-   {
-    "tier": "n",
-    "cat": "커뮤니티",
-    "d": "12/21",
-    "title": "주갤 \"수출 역대 최대인데 삼전닉스는 제자리, 돈은 현대차로\"",
-    "body": "12월 1~20일 수출 789억달러·반도체 393억달러라는 수치와 SK하이닉스 자사주 매입 종료(12/16)를 근거로 든 개인 글. 수치는 관세청 발표로 확인 필요.",
-    "who": "익명 사용자",
-    "src": {
-     "name": "디시인사이드 주식갤러리",
-     "url": "https://gall.dcinside.com/board/view/?id=neostock&no=7386462"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "반도체",
-    "d": "12월",
-    "title": "트렌드포스 \"2027년 D램 고정가 상승 둔화, 연말 하락 전환 가능성\"",
-    "body": "현물가 하락이 DDR5까지 번졌다는 보도. 메모리 업황 정점 논쟁의 근거로 자주 인용됩니다.",
-    "src": {
-     "name": "디일렉",
-     "url": "https://www.thelec.kr/news/articleView.html?idxno=66972"
-    }
-   },
-   {
-    "tier": "o",
-    "cat": "전망",
-    "d": "12월",
-    "title": "2027 코스피 전망: 국내 증권사 상단 8,000~9,300",
-    "body": "국내 증권사들이 제시한 내년 코스피 상단 범위.",
-    "src": {
-     "name": "이투데이",
-     "url": "https://www.etoday.co.kr/news/view/2654740"
-    }
-   },
-   {
-    "tier": "n",
-    "cat": "반도체",
-    "d": "12월",
-    "title": "X 게시물 \"트렌드포스: 4분기 D램 고정가 +20%\"",
-    "body": "개인 X 계정이 트렌드포스 자료를 인용한 글. 원 보고서를 확인하기 전까지는 검증되지 않은 정보로 봅니다.",
-    "src": {
-     "name": "X (@DrNHJ)",
-     "url": "https://x.com/DrNHJ/status/2112444153888145650"
-    },
-    "who": "개인 투자자 계정"
    }
   ],
   "tips": [
+   {
+    "title": "폐장일과 휴장일 확인",
+    "body": "12/30이 올해 마지막 거래일이고 12/31은 휴장, 1/4는 10시에 열려요. 주문·결제 일정을 미리 확인해 두세요."
+   },
+   {
+    "title": "법 발효일은 매체마다 달라요",
+    "body": "반도체 수출통제법 발효를 1월 1일로 쓴 곳과 1월 2일로 쓴 곳이 있어요. 원문과 공식 발표를 함께 보세요."
+   },
    {
     "title": "\"서명 없이 발효\"도 법은 시행됩니다",
     "body": "트럼프가 서명하지 않아도 기한이 지나면 법이 발효되는 수순입니다. 실제 발효일과 상무부 세부 규정을 따로 확인하세요."
@@ -3571,14 +3445,6 @@
    {
     "title": "증권사 목표가는 범위로 보세요",
     "body": "대한항공은 같은 주에 3만7천~4만5천원이 나왔습니다. 평균보다 가정(유가·회계기준)이 무엇인지가 더 중요합니다."
-   },
-   {
-    "title": "이익 전망 상향 ≠ 주가 상승",
-    "body": "하반기 이익 전망이 오른 기업의 62%가 주가는 내렸습니다. 기대가 이미 가격에 있었는지 함께 보세요."
-   },
-   {
-    "title": "휴장 사이 거래는 얇습니다",
-    "body": "12/31 휴장, 1/4 10시 개장. 거래가 적은 날은 작은 주문에도 가격이 크게 움직일 수 있습니다."
    }
   ],
   "note": "12/28 밤 갱신(아침 작업이 늦게 실행됨). 새 항목은 12/27~12/28 기사이고, 네이버 뉴스 링크는 기사 제목 기준으로만 요약했습니다. 12/21 이후 항목은 유지하고 12/20 이전 항목은 뺐습니다. 커뮤니티 글은 이번 실행에서 새로 찾지 않았습니다."
